@@ -3,6 +3,8 @@ class ForecastSchema:
     Canonical Open-Meteo Forecast Schema
     This file defines everything the Forecast API supports.
     The API client only validates & consumes this data.
+
+    Last updated: January 30, 2025
     """
 
     # === Timezones ===
@@ -66,7 +68,6 @@ class ForecastSchema:
     # === Solar Panel Geometry ===
     SOLAR_TILT_RANGE = (0, 90)         
     SOLAR_AZIMUTH_RANGE = (-180, 180)  
-
 
     # === Hourly Weather Variables ===
 

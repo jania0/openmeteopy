@@ -42,21 +42,21 @@ class Forecast(BaseClient):
     @classmethod
     def categories(cls, interval: str) -> tuple[str,...]:
         """
-        Return available weather variable categories for a forecast interval.
+        Return available weather variable categories for a given forecast interval.
 
-        Parameters:
-        ---
-        interval: 
+        Parameters
+        ----------
+        interval : str
             Forecast interval to query. One of:
             "15m", "hourly", or "daily".
 
-        Returns:
-        ---
+        Returns
+        --------
         tuple[str, ...]
             Sorted category names supported by the given interval.
 
-        Raises:
-        ---
+        Raises
+        -------
         ValueError
             If the interval is not supported.
         """
@@ -75,7 +75,35 @@ class Forecast(BaseClient):
         return tuple(sorted(interval_map[key]))
     
     @classmethod
-    def fields(cls, interval: str | None = None, category: str | None = None ):
+    def fields(cls, interval: str, category: str | None = None ):
+        """
+        Return available weather variables (fields) for a given forecast interval.
+
+        If no category is specified, all fields across all categories for
+        the interval are returned as a single sorted tupole. If a category
+        is provided, only the fields belonging to that category are returned.
+
+        Parameters
+        ----------
+        interval : str
+            Forecast interval to query. One of:
+            "15m", "hourly", or "daily".
+
+        category : str | None, optional
+            Forecast category name. If none, fields
+            from all categories are returned.
+
+        Returns
+        -------
+        tuple[str, ...]
+            Sorted forecast field names supported by the given interval.
+
+        Raises
+        -------
+        ValueError
+            If the interval is not supported, or if a category is 
+            provided but not valid for the given interval.
+        """
 
         interval_map = {
             "15m": ForecastSchema.MIN15,
@@ -83,35 +111,32 @@ class Forecast(BaseClient):
             "daily": ForecastSchema.DAILY
         }
 
-        if interval is None:
-            if category is not None:
-                raise ValueError("category can only be used when interval is provided.")
-    
-            result = {}
+        key = interval.strip().lower()
 
-            print(result)
+        if key not in interval_map:
+            raise ValueError(f"Unknown interval {interval}. Choose one of {tuple(interval_map)}.")
+       
+       # category not specified
+        if not category:
+            return(tuple(sorted(
+                field for values in interval_map[key].values() for field in values
+            )))
 
-        if interval:
-            key = interval.strip().lower()
-            if key not in interval_map:
-                raise ValueError(f"Unknown interval {interval}. Choose one of {tuple(interval_map)}.")
-            
-            fields = interval_map[key]
+        # category specified
+        category = category.strip().lower()
         
-            if category:
-                category = category.strip().lower()
-                if category not in fields:
-                    raise ValueError(f"Unknown category {category}. Choose one of {tuple(fields)}.")
+        if category not in tuple(interval_map[key]):
+            raise ValueError(f"Unknown category {category}. Choose one of {cls.categories(key)}.")
 
-                return tuple(sorted(fields[category]))
-            
-        ...
+        return(tuple(sorted(
+            field for field in interval_map[key][category]
+        )))
 
     def get():
         ...
 
 forecast = Forecast()
-Forecast.fields()
+Forecast.fields("15m", "sun")
 
 
 
@@ -128,6 +153,8 @@ Forecast.fields()
     # review this when done: https://www.pretzellogix.net/2021/12/08/step-2-write-a-low-level-rest-adapter/
     # review wikipedia, what does page oject do, what should a forecast object do?k
     # review openmeteopy
+    # write the tests
+    # maybe write for the other tools too
 
 # meteopy = BaseClient()
 # my_params = {

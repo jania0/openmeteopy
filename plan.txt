@@ -1,0 +1,38 @@
+openmeteo/
+│
+├── __init__.py           # re-exports the public API
+│
+├── api/                  # one file per endpoint family
+│   ├── __init__.py
+│   ├── forecast.py       # ForecastAPI
+│   ├── historical.py     # HistoricalAPI  +  HistoricalForecastAPI
+│   ├── ensemble.py       # EnsembleAPI
+│   ├── climate.py        # ClimateAPI
+│   ├── marine.py         # MarineAPI
+│   ├── air_quality.py    # AirQualityAPI
+│   ├── flood.py          # FloodAPI
+│   └── geo.py            # GeocodingAPI  +  ElevationAPI
+│
+├── core/
+│   ├── __init__.py
+│   ├── base_api.py       # BaseAPI — all clients inherit from here
+│   ├── http_client.py    # DONE: HTTPClient — sessions, retries, timeout
+│   ├── request_builder.py # DONE: might want to add more.....
+│   ├── response.py       # WeatherResponse — thin wrapper around raw JSON
+│   └── exceptions.py     # DONE: OpenMeteoError, GeocodingError, APIError
+│
+├── params/               # variable name enums / constant collections
+│   ├── __init__.py
+│   ├── forecast_vars.py  # HourlyVar, DailyVar, CurrentVar
+│   ├── ensemble_vars.py
+│   ├── marine_vars.py
+│   ├── air_quality_vars.py
+│   ├── climate_vars.py
+│   └── models.py         # WeatherModel enum (all model names)
+│
+└── formatters/
+    ├── __init__.py
+    ├── pandas_fmt.py
+    ├── numpy_fmt.py
+    ├── csv_fmt.py
+    └── xarray_fmt.py     # optional, great for climate/ensemble data

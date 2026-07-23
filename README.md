@@ -8,6 +8,49 @@ openmeteopy wraps the API so you don't have to hand-build query strings, deal wi
 
 ---
 
+## Contents
+
+- [What's included](#whats-included)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [APIs included](#apis-included)
+  - [ForecastAPI](#forecastapi)
+  - [HistoricalAPI](#historicalapi)
+  - [MarineAPI](#marineapi)
+  - [AirQualityAPI](#airqualityapi)
+  - [ClimateAPI](#climateapi)
+  - [EnsembleAPI](#ensembleapi)
+  - [FloodAPI](#floodapi)
+  - [SeasonalAPI](#seasonalapi)
+  - [GeocodingAPI & ElevationAPI](#geocodingapi--elevationapi)
+- [Working with responses](#working-with-responses)
+- [Params](#params)
+- [Units and options](#units-and-options)
+- [Error handling](#error-handling)
+- [Commercial API key](#commercial-api-key)
+- [License](#license)
+
+### Full documentation
+
+| Doc | Description |
+|-----|-------------|
+| [Quick start](docs/quickstart.md) | Minimal working examples for each API |
+| [Forecast](docs/forecast.md) | ForecastAPI reference |
+| [Historical](docs/historical.md) | HistoricalAPI reference |
+| [Marine](docs/marine.md) | MarineAPI reference |
+| [Air quality](docs/air_quality.md) | AirQualityAPI reference |
+| [Climate](docs/climate.md) | ClimateAPI reference |
+| [Ensemble](docs/ensemble.md) | EnsembleAPI reference |
+| [Flood](docs/flood.md) | FloodAPI reference |
+| [Seasonal](docs/seasonal.md) | SeasonalAPI reference |
+| [Satellite](docs/satellite.md) | SatelliteRadiationAPI reference |
+| [Geocoding & elevation](docs/geo.md) | GeocodingAPI and ElevationAPI reference |
+| [Response](docs/response.md) | WeatherResponse methods and formatters |
+| [Params](docs/params.md) | Variable enums and units |
+| [Exceptions](docs/exceptions.md) | Exception hierarchy |
+
+---
+
 ## What's included
 
 | API | What it gives you | Horizon |
@@ -79,7 +122,7 @@ resp = api.get(
 
 ---
 
-## APIs in depth
+## APIs included
 
 ### ForecastAPI
 
@@ -457,17 +500,6 @@ api = ForecastAPI(apikey="your-key-here")
 
 ---
 
-## Running the tests
-
-```bash
-pip install pytest pandas numpy xarray openpyxl
-pytest tests/ -v
-```
-
-143 tests, all passing.
-
----
-
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).

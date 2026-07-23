@@ -18,7 +18,7 @@ Some possible use cases include:
 Unlike the weather forecast and historical APIs, this endpoint requires `daily` variables, `start_date`, and `end_date` to all be specified - there are no defaults.
 
 ```python
-from openmeteopy.api.climate import ClimateAPI
+from pyopenmeteo.api.climate import ClimateAPI
 
 api = ClimateAPI()
 ```
@@ -84,8 +84,8 @@ Seven CMIP6 high-resolution models are available. When multiple models are reque
 ### Temperature trend for 2040–2050
 
 ```python
-from openmeteopy.api.climate import ClimateAPI
-from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
+from pyopenmeteo.api.climate import ClimateAPI
+from pyopenmeteo.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 resp = api.get(
@@ -108,8 +108,8 @@ print(annual_mean)
 ### Multi-model ensemble comparison
 
 ```python
-from openmeteopy.api.climate import ClimateAPI
-from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
+from pyopenmeteo.api.climate import ClimateAPI
+from pyopenmeteo.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 resp = api.get(
@@ -134,8 +134,8 @@ print(df.head())
 ### Historical baseline vs. future projection
 
 ```python
-from openmeteopy.api.climate import ClimateAPI
-from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
+from pyopenmeteo.api.climate import ClimateAPI
+from pyopenmeteo.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 

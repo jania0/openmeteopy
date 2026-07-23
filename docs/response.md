@@ -3,7 +3,7 @@
 `WeatherResponse` wraps the raw JSON body returned by any OpenMeteo weather endpoint (Forecast, Historical, Ensemble, Climate, Marine, Air Quality, Satellite Radiation, Flood, and Seasonal). Every API `.get()` call returns one.
 
 ```python
-from openmeteopy.core.response import WeatherResponse
+from pyopenmeteo.core.response import WeatherResponse
 ```
 
 ## Attributes
@@ -84,8 +84,8 @@ Converts a data section to a `pandas.DataFrame` indexed by `DatetimeIndex`.
 - `ValueError` if the requested section contains no data.
 
 ```python
-from openmeteopy.api.forecast import ForecastAPI
-from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar
+from pyopenmeteo.api.forecast import ForecastAPI
+from pyopenmeteo.params.forecast_vars import HourlyForecastVar, DailyForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -174,7 +174,7 @@ xarray conversion is available via the standalone formatters module (requires `p
 **`to_dataset(response, section="hourly")`** converts one section to an `xr.Dataset` with a `"time"` coordinate and one data variable per field. Location and timezone metadata are stored in `dataset.attrs`.
 
 ```python
-from openmeteopy.formatters import to_dataset
+from pyopenmeteo.formatters import to_dataset
 
 ds = to_dataset(resp, section="hourly")
 # <xarray.Dataset>
@@ -194,7 +194,7 @@ print(ds["temperature_2m"].values)
 **`to_dataset_all(response)`** merges all available sections into a single Dataset. If the same variable name appears in more than one section, it is prefixed with the section name (e.g. `hourly_temperature_2m`) to avoid collisions. Each section gets its own time coordinate (`time`, `time_daily`, etc.).
 
 ```python
-from openmeteopy.formatters.xarray_fmt import to_dataset_all
+from pyopenmeteo.formatters.xarray_fmt import to_dataset_all
 
 ds = to_dataset_all(resp)
 ```
@@ -214,8 +214,8 @@ WeatherResponse(loc=43.6500,-79.3800; hourly×168, daily×7)
 ## Complete example
 
 ```python
-from openmeteopy.api.forecast import ForecastAPI
-from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar, CurrentForecastVar
+from pyopenmeteo.api.forecast import ForecastAPI
+from pyopenmeteo.params.forecast_vars import HourlyForecastVar, DailyForecastVar, CurrentForecastVar
 
 api = ForecastAPI()
 resp = api.get(

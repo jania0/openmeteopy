@@ -21,7 +21,7 @@ These datasets provide historical archives of actual measured irradiance, making
 - Photovoltaic performance modelling with GTI
 
 ```python
-from openmeteopy.api.satellite import SatelliteRadiationAPI
+from pyopenmeteo.api.satellite import SatelliteRadiationAPI
 
 api = SatelliteRadiationAPI()
 ```
@@ -90,7 +90,7 @@ api = SatelliteRadiationAPI()
 Requesting `GLOBAL_TILTED_IRRADIANCE` or `GLOBAL_TILTED_IRRADIANCE_INSTANT` requires a `PanelOrientation` object, the same as in the Forecast API.
 
 ```python
-from openmeteopy.params.solar import PanelOrientation
+from pyopenmeteo.params.solar import PanelOrientation
 
 panel = PanelOrientation(tilt=35, azimuth=0)  # south-facing, 35° tilt
 ```
@@ -102,8 +102,8 @@ See [Parameters Reference - Solar](params.md#solar-panel-orientation) for all or
 ### Historical solar resource assessment
 
 ```python
-from openmeteopy.api.satellite import SatelliteRadiationAPI
-from openmeteopy.params.satellite_vars import HourlySatelliteVars, DailySatelliteVars, SatelliteModels
+from pyopenmeteo.api.satellite import SatelliteRadiationAPI
+from pyopenmeteo.params.satellite_vars import HourlySatelliteVars, DailySatelliteVars, SatelliteModels
 
 api = SatelliteRadiationAPI()
 resp = api.get(
@@ -132,9 +132,9 @@ print(f"Annual GHI: {annual_ghi:.0f} MJ/m² ({annual_ghi / 3.6:.0f} kWh/m²)")
 ### GTI for tilted solar panels
 
 ```python
-from openmeteopy.api.satellite import SatelliteRadiationAPI
-from openmeteopy.params.satellite_vars import HourlySatelliteVars, SatelliteModels
-from openmeteopy.params.solar import PanelOrientation
+from pyopenmeteo.api.satellite import SatelliteRadiationAPI
+from pyopenmeteo.params.satellite_vars import HourlySatelliteVars, SatelliteModels
+from pyopenmeteo.params.solar import PanelOrientation
 
 api = SatelliteRadiationAPI()
 resp = api.get(
@@ -159,8 +159,8 @@ print(daily_gti)
 ### Compare clear-sky vs. actual irradiance
 
 ```python
-from openmeteopy.api.satellite import SatelliteRadiationAPI
-from openmeteopy.params.satellite_vars import HourlySatelliteVars
+from pyopenmeteo.api.satellite import SatelliteRadiationAPI
+from pyopenmeteo.params.satellite_vars import HourlySatelliteVars
 
 api = SatelliteRadiationAPI()
 resp = api.get(

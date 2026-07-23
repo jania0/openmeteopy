@@ -16,7 +16,7 @@ Four time resolutions are supported:
 - **Monthly** - month-by-month aggregates and anomalies
 
 ```python
-from openmeteopy.api.seasonal import SeasonalAPI
+from pyopenmeteo.api.seasonal import SeasonalAPI
 
 api = SeasonalAPI()
 ```
@@ -99,8 +99,8 @@ Monthly means and anomalies for all key variables: temperature (2m, max24h, min2
 ### 6-month temperature outlook
 
 ```python
-from openmeteopy.api.seasonal import SeasonalAPI
-from openmeteopy.params.seasonal_vars import MonthlySeasonalVars, SeasonalModels
+from pyopenmeteo.api.seasonal import SeasonalAPI
+from pyopenmeteo.params.seasonal_vars import MonthlySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(
@@ -122,8 +122,8 @@ print(df[["temperature_2m_mean", "temperature_2m_anomaly"]].head(6))
 ### Weekly EFI for early warning
 
 ```python
-from openmeteopy.api.seasonal import SeasonalAPI
-from openmeteopy.params.seasonal_vars import WeeklySeasonalVars, SeasonalModels
+from pyopenmeteo.api.seasonal import SeasonalAPI
+from pyopenmeteo.params.seasonal_vars import WeeklySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(
@@ -145,8 +145,8 @@ print(df)
 ### Daily seasonal forecast with min/max
 
 ```python
-from openmeteopy.api.seasonal import SeasonalAPI
-from openmeteopy.params.seasonal_vars import DailySeasonalVars, SeasonalModels
+from pyopenmeteo.api.seasonal import SeasonalAPI
+from pyopenmeteo.params.seasonal_vars import DailySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(

@@ -8,8 +8,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from openmeteopy.api.geo import GeocodingAPI, ElevationAPI, Location
-from openmeteopy.core.exceptions import LocationNotFoundError, ValidationError
+from pyopenmeteo.api.geo import GeocodingAPI, ElevationAPI, Location
+from pyopenmeteo.core.exceptions import LocationNotFoundError, ValidationError
 
 
 # ---------------------------------------------------------------------------
@@ -41,14 +41,14 @@ def _geocoding_response(results):
 
 class TestGeocodingAPISearch:
     def test_search_returns_location_with_correct_name(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([_toronto_result()])
             api = GeocodingAPI()
             loc = api.search("Toronto")
         assert loc.name == "Toronto"
 
     def test_search_returns_location_with_correct_coordinates(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([_toronto_result()])
             api = GeocodingAPI()
             loc = api.search("Toronto")
@@ -56,7 +56,7 @@ class TestGeocodingAPISearch:
         assert loc.longitude == pytest.approx(-79.4163)
 
     def test_search_returns_location_with_metadata(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([_toronto_result()])
             api = GeocodingAPI()
             loc = api.search("Toronto")
@@ -65,7 +65,7 @@ class TestGeocodingAPISearch:
         assert loc.id == 6167865
 
     def test_search_raises_location_not_found_when_empty_results(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([])
             api = GeocodingAPI()
             with pytest.raises(LocationNotFoundError) as exc_info:
@@ -73,7 +73,7 @@ class TestGeocodingAPISearch:
         assert exc_info.value.query == "Atlantis"
 
     def test_search_raises_location_not_found_when_results_key_missing(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = {}
             api = GeocodingAPI()
             with pytest.raises(LocationNotFoundError):
@@ -110,7 +110,7 @@ class TestGeocodingAPISearchAll:
         r2["name"] = "Toronto Junction"
         r2["id"] = 9999999
 
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([_toronto_result(), r2])
             api = GeocodingAPI()
             results = api.search_all("Toronto")
@@ -120,7 +120,7 @@ class TestGeocodingAPISearchAll:
         assert all(isinstance(loc, Location) for loc in results)
 
     def test_search_all_returns_empty_list_when_no_results(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _geocoding_response([])
             api = GeocodingAPI()
             results = api.search_all("Nowhere")
@@ -133,7 +133,7 @@ class TestGeocodingAPISearchAll:
 
 class TestGeocodingAPIGetById:
     def test_get_by_id_calls_correct_url(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _toronto_result()
             api = GeocodingAPI()
             loc = api.get_by_id(6167865)
@@ -143,7 +143,7 @@ class TestGeocodingAPIGetById:
         assert "get" in url
 
     def test_get_by_id_returns_location(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _toronto_result()
             api = GeocodingAPI()
             loc = api.get_by_id(6167865)
@@ -157,7 +157,7 @@ class TestGeocodingAPIGetById:
 
 class TestElevationAPIGet:
     def test_get_returns_float_for_scalar_inputs(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = {"elevation": [76.0]}
             api = ElevationAPI()
             result = api.get(43.65, -79.38)
@@ -165,7 +165,7 @@ class TestElevationAPIGet:
         assert isinstance(result, float)
 
     def test_get_returns_list_for_list_inputs(self):
-        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+        with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = {"elevation": [76.0, 35.0]}
             api = ElevationAPI()
             result = api.get([43.65, 48.85], [-79.38, 2.35])

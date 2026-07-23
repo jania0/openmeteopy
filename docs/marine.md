@@ -16,7 +16,7 @@ The Marine Forecast API provides ocean wave, swell, current, and sea surface dat
 Forecast lead time is up to **16 days**. The API does not include atmospheric wind variables - use the Forecast API for those.
 
 ```python
-from openmeteopy.api.marine import MarineAPI
+from pyopenmeteo.api.marine import MarineAPI
 
 api = MarineAPI()
 ```
@@ -103,15 +103,15 @@ High-frequency subset: `OCEAN_CURRENT_VELOCITY`, `OCEAN_CURRENT_DIRECTION`, `SEA
 ## Code example
 
 ```python
-from openmeteopy.api.marine import MarineAPI
-from openmeteopy.params.marine_vars import (
+from pyopenmeteo.api.marine import MarineAPI
+from pyopenmeteo.params.marine_vars import (
     HourlyMarineVars,
     DailyMarineVars,
     CurrentMarineVars,
     Minutely15MarineVars,
     MarineModels,
 )
-from openmeteopy.params.units import LengthUnit
+from pyopenmeteo.params.units import LengthUnit
 
 api = MarineAPI()
 
@@ -155,8 +155,8 @@ print(daily_df[["wave_height_max", "swell_wave_height_max"]])
 ### Surfing spot check with 15-minute sea level
 
 ```python
-from openmeteopy.api.marine import MarineAPI
-from openmeteopy.params.marine_vars import HourlyMarineVars, Minutely15MarineVars
+from pyopenmeteo.api.marine import MarineAPI
+from pyopenmeteo.params.marine_vars import HourlyMarineVars, Minutely15MarineVars
 
 api = MarineAPI()
 resp = api.get(

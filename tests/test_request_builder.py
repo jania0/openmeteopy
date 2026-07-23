@@ -5,7 +5,7 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from openmeteopy.core.request_builder import RequestBuilder
+from pyopenmeteo.core.request_builder import RequestBuilder
 
 
 class TestRequestBuilderDropsNoneValues:

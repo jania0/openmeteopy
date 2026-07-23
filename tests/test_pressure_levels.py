@@ -7,13 +7,13 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from openmeteopy.params.pressure_levels import (
+from pyopenmeteo.params.pressure_levels import (
     pressure_level,
     pressure_levels_range,
     PressureVar,
     PRESSURE_LEVELS,
 )
-from openmeteopy.core.exceptions import ValidationError
+from pyopenmeteo.core.exceptions import ValidationError
 
 
 class TestPressureLevel:

@@ -11,7 +11,7 @@ The Historical Weather API gives access to ERA5 reanalysis data from **1940** to
 A date range is **required** for both classes - unlike the Forecast API there is no default window.
 
 ```python
-from openmeteopy.api.historical import HistoricalAPI, HistoricalForecastAPI
+from pyopenmeteo.api.historical import HistoricalAPI, HistoricalForecastAPI
 ```
 
 ## HistoricalAPI
@@ -88,8 +88,8 @@ Comprehensive daily aggregates: temperature (mean/max/min), precipitation, wind,
 ### Monthly temperature record for 2023
 
 ```python
-from openmeteopy.api.historical import HistoricalAPI
-from openmeteopy.params.archive_vars import HourlyArchiveVars, DailyArchiveVars
+from pyopenmeteo.api.historical import HistoricalAPI
+from pyopenmeteo.params.archive_vars import HourlyArchiveVars, DailyArchiveVars
 
 api = HistoricalAPI()
 resp = api.get(
@@ -108,8 +108,8 @@ print(df["temperature_2m_max"].resample("ME").mean())
 ### Fetch ERA5 ensemble spread for uncertainty quantification
 
 ```python
-from openmeteopy.api.historical import HistoricalAPI
-from openmeteopy.params.archive_vars import HourlyArchiveVars, ArchiveModels
+from pyopenmeteo.api.historical import HistoricalAPI
+from pyopenmeteo.params.archive_vars import HourlyArchiveVars, ArchiveModels
 
 api = HistoricalAPI()
 resp = api.get(
@@ -133,8 +133,8 @@ print(df[["temperature_2m", "temp_lower", "temp_upper"]].head())
 ### Near-realtime reanalysis with HistoricalForecastAPI
 
 ```python
-from openmeteopy.api.historical import HistoricalForecastAPI
-from openmeteopy.params.archive_vars import HourlyArchiveVars
+from pyopenmeteo.api.historical import HistoricalForecastAPI
+from pyopenmeteo.params.archive_vars import HourlyArchiveVars
 
 api = HistoricalForecastAPI()
 resp = api.get(
@@ -155,8 +155,8 @@ resp.to_csv("recent_analysis.csv", section="hourly")
 ### Long-period solar radiation climatology
 
 ```python
-from openmeteopy.api.historical import HistoricalAPI
-from openmeteopy.params.archive_vars import DailyArchiveVars
+from pyopenmeteo.api.historical import HistoricalAPI
+from pyopenmeteo.params.archive_vars import DailyArchiveVars
 
 api = HistoricalAPI()
 resp = api.get(

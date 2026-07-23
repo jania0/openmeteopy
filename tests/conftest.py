@@ -1,4 +1,4 @@
-﻿"""Shared pytest fixtures for the openmeteopy test suite."""
+﻿"""Shared pytest fixtures for the pyopenmeteo test suite."""
 
 import sys
 import os
@@ -6,7 +6,7 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 # Ensure the project root is on the Python path so that bare module
-# imports like `from openmeteopy.core.exceptions import ...` resolve correctly.
+# imports like `from pyopenmeteo.core.exceptions import ...` resolve correctly.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
@@ -82,5 +82,5 @@ def sample_location_raw():
 @pytest.fixture
 def mock_http_get():
     """Patch HTTPClient.get and yield the mock object."""
-    with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
+    with patch("pyopenmeteo.core.http_client.HTTPClient.get") as mock_get:
         yield mock_get

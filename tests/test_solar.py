@@ -8,8 +8,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from openmeteopy.params.solar import PanelOrientation
-from openmeteopy.core.exceptions import ValidationError
+from pyopenmeteo.params.solar import PanelOrientation
+from pyopenmeteo.core.exceptions import ValidationError
 
 
 class TestPanelOrientationCreation:

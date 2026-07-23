@@ -16,7 +16,7 @@ Key characteristics:
 - Spread variables (standard deviation across members) are available for many variables
 
 ```python
-from openmeteopy.api.ensemble import EnsembleAPI
+from pyopenmeteo.api.ensemble import EnsembleAPI
 
 api = EnsembleAPI()
 ```
@@ -86,7 +86,7 @@ Daily aggregates: temperature (mean/min/max), apparent temperature, wind speed a
 Requesting a spread variable alongside its mean gives you a confidence interval. The spread represents one standard deviation (±1σ) of the ensemble distribution.
 
 ```python
-from openmeteopy.params.ensemble_vars import HourlyEnsembleVars
+from pyopenmeteo.params.ensemble_vars import HourlyEnsembleVars
 
 hourly=[
     HourlyEnsembleVars.TEMPERATURE_2M,
@@ -97,8 +97,8 @@ hourly=[
 ## Code example
 
 ```python
-from openmeteopy.api.ensemble import EnsembleAPI
-from openmeteopy.params.ensemble_vars import HourlyEnsembleVars, DailyEnsembleVars, EnsembleModels
+from pyopenmeteo.api.ensemble import EnsembleAPI
+from pyopenmeteo.params.ensemble_vars import HourlyEnsembleVars, DailyEnsembleVars, EnsembleModels
 
 api = EnsembleAPI()
 

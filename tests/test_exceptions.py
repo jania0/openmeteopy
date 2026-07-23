@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from openmeteopy.core.exceptions import (
+from pyopenmeteo.core.exceptions import (
     MeteoPyError,
     APIError,
     RateLimitError,

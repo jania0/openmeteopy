@@ -17,7 +17,7 @@ Key characteristics:
 - Includes pre-computed ensemble statistics (mean, median, percentiles)
 
 ```python
-from openmeteopy.api.flood import FloodAPI
+from pyopenmeteo.api.flood import FloodAPI
 
 api = FloodAPI()
 ```
@@ -71,8 +71,8 @@ Use `ensemble=False` or omit the parameter to receive only the deterministic or 
 ### River discharge forecast for Vienna (Danube)
 
 ```python
-from openmeteopy.api.flood import FloodAPI
-from openmeteopy.params.flood_vars import DailyFloodVars
+from pyopenmeteo.api.flood import FloodAPI
+from pyopenmeteo.params.flood_vars import DailyFloodVars
 
 api = FloodAPI()
 resp = api.get(
@@ -92,8 +92,8 @@ print(df.head(10))
 ### Probabilistic flood risk with ensemble percentiles
 
 ```python
-from openmeteopy.api.flood import FloodAPI
-from openmeteopy.params.flood_vars import DailyFloodVars, FloodModels
+from pyopenmeteo.api.flood import FloodAPI
+from pyopenmeteo.params.flood_vars import DailyFloodVars, FloodModels
 
 api = FloodAPI()
 resp = api.get(
@@ -123,8 +123,8 @@ plt.show()
 ### Full ensemble members (all columns)
 
 ```python
-from openmeteopy.api.flood import FloodAPI
-from openmeteopy.params.flood_vars import DailyFloodVars
+from pyopenmeteo.api.flood import FloodAPI
+from pyopenmeteo.params.flood_vars import DailyFloodVars
 
 api = FloodAPI()
 resp = api.get(
@@ -144,8 +144,8 @@ print(df[ensemble_cols].head())
 ### Long-range 210-day outlook
 
 ```python
-from openmeteopy.api.flood import FloodAPI
-from openmeteopy.params.flood_vars import DailyFloodVars
+from pyopenmeteo.api.flood import FloodAPI
+from pyopenmeteo.params.flood_vars import DailyFloodVars
 
 api = FloodAPI()
 resp = api.get(

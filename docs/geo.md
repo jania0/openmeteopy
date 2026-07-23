@@ -9,7 +9,7 @@
 The GeocodingAPI provides fuzzy place-name search backed by the GeoNames database. It is used automatically by all weather API clients when you pass a string as `location`, but you can also call it directly to explore or disambiguate locations.
 
 ```python
-from openmeteopy.api.geo import GeocodingAPI
+from pyopenmeteo.api.geo import GeocodingAPI
 
 api = GeocodingAPI()
 ```
@@ -81,7 +81,7 @@ print(loc.name, loc.latitude, loc.longitude)
 `Location` objects are returned by all `GeocodingAPI` methods and are imported from `api.geo`.
 
 ```python
-from openmeteopy.api.geo import Location
+from pyopenmeteo.api.geo import Location
 ```
 
 ### Attributes
@@ -112,7 +112,7 @@ from openmeteopy.api.geo import Location
 The ElevationAPI returns terrain elevation from the **Copernicus DEM 2021** (GLO-90) dataset at approximately 90 m horizontal resolution. Supports scalar and batch lookups.
 
 ```python
-from openmeteopy.api.geo import ElevationAPI
+from pyopenmeteo.api.geo import ElevationAPI
 
 api = ElevationAPI()
 ```
@@ -149,9 +149,9 @@ print(elevs)  # [76.0, 35.0, 37.0]
 ### Resolve a location and use coordinates in a weather call
 
 ```python
-from openmeteopy.api.geo import GeocodingAPI
-from openmeteopy.api.forecast import ForecastAPI
-from openmeteopy.params.forecast_vars import HourlyForecastVar
+from pyopenmeteo.api.geo import GeocodingAPI
+from pyopenmeteo.api.forecast import ForecastAPI
+from pyopenmeteo.params.forecast_vars import HourlyForecastVar
 
 geo = GeocodingAPI()
 weather = ForecastAPI()
@@ -173,7 +173,7 @@ print(df.head())
 ### Disambiguate multiple matching cities
 
 ```python
-from openmeteopy.api.geo import GeocodingAPI
+from pyopenmeteo.api.geo import GeocodingAPI
 
 api = GeocodingAPI()
 results = api.search_all("London", count=10)
@@ -185,7 +185,7 @@ for loc in results:
 ### Batch elevation lookup for a list of sites
 
 ```python
-from openmeteopy.api.geo import ElevationAPI
+from pyopenmeteo.api.geo import ElevationAPI
 
 api = ElevationAPI()
 

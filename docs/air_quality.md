@@ -16,7 +16,7 @@ Key characteristics:
 - European AQI and United States AQI calculations included
 
 ```python
-from openmeteopy.api.air_quality import AirQualityAPI
+from pyopenmeteo.api.air_quality import AirQualityAPI
 
 api = AirQualityAPI()
 ```
@@ -118,8 +118,8 @@ Values: 0–500, following the US EPA AQI scale.
 ### Hourly pollution forecast for Paris
 
 ```python
-from openmeteopy.api.air_quality import AirQualityAPI
-from openmeteopy.params.airquality_vars import HourlyAirQualityVars
+from pyopenmeteo.api.air_quality import AirQualityAPI
+from pyopenmeteo.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -142,8 +142,8 @@ print(df[["pm2_5", "pm10", "nitrogen_dioxide", "european_aqi"]].head(24))
 ### Current air quality conditions
 
 ```python
-from openmeteopy.api.air_quality import AirQualityAPI
-from openmeteopy.params.airquality_vars import HourlyAirQualityVars
+from pyopenmeteo.api.air_quality import AirQualityAPI
+from pyopenmeteo.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -166,8 +166,8 @@ print(f"UV Index: {resp.current['uv_index']}")
 ### Pollen forecast for allergy season
 
 ```python
-from openmeteopy.api.air_quality import AirQualityAPI
-from openmeteopy.params.airquality_vars import HourlyAirQualityVars
+from pyopenmeteo.api.air_quality import AirQualityAPI
+from pyopenmeteo.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -189,8 +189,8 @@ print(df.head(48))
 ### Historical air quality with date range
 
 ```python
-from openmeteopy.api.air_quality import AirQualityAPI
-from openmeteopy.params.airquality_vars import HourlyAirQualityVars
+from pyopenmeteo.api.air_quality import AirQualityAPI
+from pyopenmeteo.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(

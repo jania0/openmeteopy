@@ -1,4 +1,4 @@
-"""Tests for api.historical.HistoricalAPI."""
+﻿"""Tests for api.historical.HistoricalAPI."""
 
 import sys
 import os
@@ -8,9 +8,9 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from api.historical import HistoricalAPI
-from core.exceptions import ValidationError
-from core.response import WeatherResponse
+from openmeteopy.api.historical import HistoricalAPI
+from openmeteopy.core.exceptions import ValidationError
+from openmeteopy.core.response import WeatherResponse
 
 
 # ---------------------------------------------------------------------------
@@ -80,7 +80,7 @@ class TestHistoricalAPIValidation:
 
 class TestHistoricalAPIGet:
     def test_get_calls_correct_archive_base_url(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_historical_raw()
             api = HistoricalAPI()
             api.get(
@@ -94,7 +94,7 @@ class TestHistoricalAPIGet:
         assert "archive-api.open-meteo.com" in called_url
 
     def test_get_returns_weather_response_instance(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_historical_raw()
             api = HistoricalAPI()
             resp = api.get(
@@ -107,7 +107,7 @@ class TestHistoricalAPIGet:
         assert isinstance(resp, WeatherResponse)
 
     def test_get_passes_start_and_end_date_in_params(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_historical_raw()
             api = HistoricalAPI()
             api.get(
@@ -130,7 +130,7 @@ class TestHistoricalAPIGet:
                 "temperature_2m_max": [3.0, 4.0],
             },
         }
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = raw
             api = HistoricalAPI()
             resp = api.get(

@@ -1,4 +1,4 @@
-"""Tests for api.forecast.ForecastAPI."""
+﻿"""Tests for api.forecast.ForecastAPI."""
 
 import sys
 import os
@@ -8,12 +8,12 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from api.forecast import ForecastAPI
-from api.geo import Location
-from core.exceptions import ValidationError
-from core.response import WeatherResponse
-from params.forecast_vars import HourlyForecastVar, DailyForecastVar, ForecastModels
-from params.solar import PanelOrientation
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.api.geo import Location
+from openmeteopy.core.exceptions import ValidationError
+from openmeteopy.core.response import WeatherResponse
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar, ForecastModels
+from openmeteopy.params.solar import PanelOrientation
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +107,7 @@ class TestForecastAPIValidation:
 
 class TestForecastAPIGetWithTupleLocation:
     def test_get_calls_http_client_with_correct_latitude(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             api.get((43.65, -79.38), hourly=["temperature_2m"])
@@ -117,7 +117,7 @@ class TestForecastAPIGetWithTupleLocation:
         assert call_params["latitude"] == 43.65
 
     def test_get_calls_http_client_with_correct_longitude(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             api.get((43.65, -79.38), hourly=["temperature_2m"])
@@ -126,7 +126,7 @@ class TestForecastAPIGetWithTupleLocation:
         assert call_params["longitude"] == -79.38
 
     def test_get_returns_weather_response_instance(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             resp = api.get((43.65, -79.38), hourly=["temperature_2m"])
@@ -141,7 +141,7 @@ class TestForecastAPIGetWithStringLocation:
             latitude=43.70011,
             longitude=-79.4163,
         )
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             # First call: geocoding; second call: forecast
             geocoding_result = {
                 "results": [
@@ -178,7 +178,7 @@ class TestForecastAPIGetWithStringLocation:
 
 class TestForecastAPIPanelOrientation:
     def test_get_passes_tilt_and_azimuth_when_panel_provided(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             panel = PanelOrientation(tilt=35.0, azimuth=0.0)
@@ -193,7 +193,7 @@ class TestForecastAPIPanelOrientation:
         assert call_params["azimuth"] == 0.0
 
     def test_get_does_not_include_tilt_when_no_panel(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             api.get((43.65, -79.38), hourly=["temperature_2m"])
@@ -205,7 +205,7 @@ class TestForecastAPIPanelOrientation:
 
 class TestForecastAPIModelsNormalisation:
     def test_single_models_string_is_normalised_to_list(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             api.get(
@@ -215,13 +215,13 @@ class TestForecastAPIModelsNormalisation:
             )
 
         call_params = mock_get.call_args.kwargs["params"]
-        # RequestBuilder joins the list into "best_match" — the important
+        # RequestBuilder joins the list into "best_match" - the important
         # check is that it serialised without error.
         assert "models" in call_params
         assert call_params["models"] == "best_match"
 
     def test_single_forecast_models_enum_is_normalised_to_list(self):
-        with patch("core.http_client.HTTPClient.get") as mock_get:
+        with patch("openmeteopy.core.http_client.HTTPClient.get") as mock_get:
             mock_get.return_value = _minimal_forecast_raw()
             api = ForecastAPI()
             api.get(

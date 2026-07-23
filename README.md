@@ -1,0 +1,473 @@
+﻿# openmeteopy
+
+A Python wrapper for the [Open-Meteo](https://open-meteo.com/) family of weather APIs.
+
+Open-Meteo is one of the best free weather data sources available. It has global coverage, hourly resolution, 80+ years of historical data, ensemble forecasts, climate projections, air quality, marine data, and more -- all with no API key.
+
+openmeteopy wraps the API so you don't have to hand-build query strings, deal with raw JSON, or look up parameter names every time. Pass a city name or coordinates, get back a pandas DataFrame.
+
+---
+
+## What's included
+
+| API | What it gives you | Horizon |
+|-----|-------------------|---------|
+| `ForecastAPI` | Hourly, 15-min, daily, current-conditions forecasts | 16 days |
+| `HistoricalAPI` | Reanalysis data back to 1940 | any date range |
+| `HistoricalForecastAPI` | Archived model runs | any date range |
+| `MarineAPI` | Wave height, swell, currents | 16 days |
+| `ClimateAPI` | CMIP6 climate projections | 1950–2100 |
+| `AirQualityAPI` | Pollutants, pollen, AQI | 7 days |
+| `EnsembleAPI` | Probabilistic ensemble runs | 35 days |
+| `FloodAPI` | River discharge forecasts | 210 days |
+| `SatelliteRadiationAPI` | Solar irradiance from satellites | historical + near-realtime |
+| `SeasonalAPI` | Long-range seasonal forecasts | 274 days |
+| `GeocodingAPI` | Fuzzy place-name → coordinates | - |
+| `ElevationAPI` | Coordinates → elevation (Copernicus DEM) | - |
+
+---
+
+## Installation
+
+```bash
+pip install openmeteopy
+```
+
+Optional extras for data conversion:
+
+```bash
+pip install openmeteopy[pandas]   # to_pandas(), to_csv(), to_excel()
+pip install openmeteopy[numpy]    # to_numpy()
+pip install openmeteopy[xarray]   # formatters.to_dataset()
+pip install openmeteopy[all]      # everything above
+```
+
+---
+
+## Quick start
+
+```python
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar
+
+api = ForecastAPI()
+
+# Pass a place name - geocoding is handled automatically
+resp = api.get(
+    "Toronto",
+    hourly=[HourlyForecastVar.TEMPERATURE_2M, HourlyForecastVar.PRECIPITATION],
+    daily=[DailyForecastVar.TEMPERATURE_2M_MAX, DailyForecastVar.PRECIPITATION_SUM],
+    timezone="America/Toronto",
+)
+
+print(resp)
+# WeatherResponse(loc=43.7001,-79.4163; hourly×168, daily×7)
+
+df = resp.to_pandas("hourly")
+print(df.head())
+```
+
+Or pass coordinates directly:
+
+```python
+resp = api.get(
+    (43.7001, -79.4163),
+    hourly=[HourlyForecastVar.WIND_SPEED_10M],
+    forecast_days=3,
+)
+```
+
+---
+
+## APIs in depth
+
+### ForecastAPI
+
+Up to 16 days of forecast data at any location.
+
+```python
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar, CurrentForecastVar
+from openmeteopy.params.units import TemperatureUnit, WindSpeedUnit
+
+api = ForecastAPI()
+
+resp = api.get(
+    "London",
+    hourly=[
+        HourlyForecastVar.TEMPERATURE_2M,
+        HourlyForecastVar.RELATIVE_HUMIDITY_2M,
+        HourlyForecastVar.WIND_SPEED_10M,
+        HourlyForecastVar.PRECIPITATION_PROBABILITY,
+    ],
+    daily=[
+        DailyForecastVar.TEMPERATURE_2M_MAX,
+        DailyForecastVar.TEMPERATURE_2M_MIN,
+        DailyForecastVar.PRECIPITATION_SUM,
+        DailyForecastVar.SUNRISE,
+        DailyForecastVar.SUNSET,
+    ],
+    current=[CurrentForecastVar.TEMPERATURE_2M],
+    temperature_unit=TemperatureUnit.FAHRENHEIT,
+    wind_speed_unit=WindSpeedUnit.MPH,
+    timezone="Europe/London",
+    forecast_days=7,
+)
+```
+
+**Pressure-level variables** (upper atmosphere data):
+
+```python
+from openmeteopy.params.pressure_levels import PressureVar, pressure_level, pressure_levels_range
+
+resp = api.get(
+    (43.65, -79.38),
+    hourly=[
+        pressure_level(PressureVar.TEMPERATURE, 850),      # "temperature_850hPa"
+        pressure_level(PressureVar.WIND_SPEED, 500),        # "wind_speed_500hPa"
+        *pressure_levels_range(PressureVar.GEOPOTENTIAL_HEIGHT, 500, 1000),
+    ],
+)
+```
+
+Valid pressure levels: 30, 50, 70, 100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 850, 900, 925, 950, 975, 1000 hPa.
+
+**Solar panel irradiance** (GTI variables require a panel orientation):
+
+```python
+from openmeteopy.params.solar import PanelOrientation
+from openmeteopy.params.forecast_vars import HourlyForecastVar
+
+resp = api.get(
+    (43.65, -79.38),
+    hourly=[HourlyForecastVar.GLOBAL_TILTED_IRRADIANCE],
+    panel=PanelOrientation(tilt=35, azimuth=0),  # south-facing, 35° tilt
+)
+
+# Single-axis tracker: pass float("nan") for the tracked axis
+panel = PanelOrientation(tilt=35, azimuth=float("nan"))
+```
+
+---
+
+### HistoricalAPI
+
+Reanalysis data from 1940 onward. Requires explicit date range and at least one variable group.
+
+```python
+from openmeteopy.api.historical import HistoricalAPI
+from openmeteopy.params.archive_vars import HourlyArchiveVars, DailyArchiveVars
+
+api = HistoricalAPI()
+resp = api.get(
+    "Berlin",
+    start_date="2020-01-01",
+    end_date="2020-12-31",
+    hourly=[HourlyArchiveVars.TEMPERATURE_2M, HourlyArchiveVars.PRECIPITATION],
+    daily=[DailyArchiveVars.TEMPERATURE_2M_MAX],
+    timezone="Europe/Berlin",
+)
+```
+
+---
+
+### MarineAPI
+
+Wave and swell forecasts up to 16 days.
+
+```python
+from openmeteopy.api.marine import MarineAPI
+from openmeteopy.params.marine_vars import HourlyMarineVars, DailyMarineVars
+
+api = MarineAPI()
+resp = api.get(
+    (51.5, -1.8),   # English Channel
+    hourly=[HourlyMarineVars.WAVE_HEIGHT, HourlyMarineVars.WAVE_DIRECTION],
+    daily=[DailyMarineVars.WAVE_HEIGHT_MAX],
+)
+```
+
+---
+
+### AirQualityAPI
+
+Pollutant concentrations, pollen levels, and AQI up to 7 days ahead.
+
+```python
+from openmeteopy.api.air_quality import AirQualityAPI
+from openmeteopy.params.airquality_vars import HourlyAirQualityVars
+
+api = AirQualityAPI()
+resp = api.get(
+    "Beijing",
+    hourly=[
+        HourlyAirQualityVars.PM2_5,
+        HourlyAirQualityVars.PM10,
+        HourlyAirQualityVars.EUROPEAN_AQI,
+    ],
+    timezone="Asia/Shanghai",
+)
+```
+
+---
+
+### ClimateAPI
+
+CMIP6 climate projections at 10 km resolution from 1950 to 2100. Requires a date range and daily variables.
+
+```python
+from openmeteopy.api.climate import ClimateAPI
+from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
+
+api = ClimateAPI()
+resp = api.get(
+    "New York",
+    start_date="2050-01-01",
+    end_date="2050-12-31",
+    daily=[DailyClimateVars.TEMPERATURE_2M_MAX, DailyClimateVars.PRECIPITATION_SUM],
+    models=[ClimateModels.MRI_AGCM3_2_S, ClimateModels.EC_EARTH3P_HR],
+)
+```
+
+---
+
+### EnsembleAPI
+
+Probabilistic forecasts from multiple ensemble members, up to 35 days.
+
+```python
+from openmeteopy.api.ensemble import EnsembleAPI
+from openmeteopy.params.ensemble_vars import HourlyEnsembleVars, EnsembleModels
+
+api = EnsembleAPI()
+resp = api.get(
+    "Tokyo",
+    hourly=[HourlyEnsembleVars.TEMPERATURE_2M, HourlyEnsembleVars.PRECIPITATION],
+    models=[EnsembleModels.ICON_EU_EPS, EnsembleModels.NCEP_GEFS_SEAMLESS],
+)
+```
+
+---
+
+### FloodAPI
+
+River discharge forecasts up to 210 days.
+
+```python
+from openmeteopy.api.flood import FloodAPI
+from openmeteopy.params.flood_vars import DailyFloodVars
+
+api = FloodAPI()
+resp = api.get(
+    (48.2, 16.4),   # near Vienna on the Danube
+    daily=[DailyFloodVars.RIVER_DISCHARGE],
+    ensemble=True,
+)
+```
+
+---
+
+### SeasonalAPI
+
+Long-range seasonal forecasts at weekly or monthly resolution up to 274 days.
+
+```python
+from openmeteopy.api.seasonal import SeasonalAPI
+from openmeteopy.params.seasonal_vars import WeeklySeasonalVars
+
+api = SeasonalAPI()
+resp = api.get(
+    "Lagos",
+    weekly=[WeeklySeasonalVars.TEMPERATURE_2M_MEAN],
+    timezone="Africa/Lagos",
+)
+```
+
+---
+
+### GeocodingAPI & ElevationAPI
+
+```python
+from openmeteopy.api.geo import GeocodingAPI, ElevationAPI
+
+geo = GeocodingAPI()
+
+# Fuzzy search - returns the top result
+loc = geo.search("paris")
+print(loc.name, loc.latitude, loc.longitude, loc.country)
+# Paris 48.8534 2.3488 France
+
+# All results
+results = geo.search_all("paris", count=5)
+
+# Look up by GeoNames ID
+loc = geo.get_by_id(6455259)
+
+# Elevation lookup
+elev = ElevationAPI()
+altitude = elev.get(48.85, 2.35)          # scalar → float
+altitudes = elev.get([48.85, 51.5], [2.35, -0.12])  # lists → list[float]
+```
+
+---
+
+## Working with responses
+
+Every API returns a `WeatherResponse` object.
+
+```python
+resp = api.get(...)
+
+# Inspect what's available
+resp.has_hourly()       # True / False
+resp.has_daily()
+resp.has_minutely_15()
+resp.has_current()
+
+resp.get_hourly()       # ["temperature_2m", "precipitation", ...]
+resp.get_daily()
+
+# Metadata
+resp.latitude
+resp.longitude
+resp.elevation
+resp.timezone
+
+# Raw JSON
+resp.to_dict()
+
+# pandas DataFrame (indexed by DatetimeIndex)
+df = resp.to_pandas("hourly")
+df = resp.to_pandas("daily")
+df = resp.to_pandas("current")
+
+# NumPy arrays
+arrays = resp.to_numpy("hourly")
+# {"time": array(['2024-01-01T00:00:00', ...], dtype='datetime64[s]'),
+#  "temperature_2m": array([...], dtype=float64)}
+
+# Write to disk
+resp.to_csv("weather.csv", section="hourly")
+resp.to_excel("weather.xlsx", section="daily")
+```
+
+### Standalone formatters
+
+The `formatters` module provides functions that work with any response:
+
+```python
+from openmeteopy.formatters import to_dataframe, to_arrays, to_csv, to_dataset
+
+df = to_dataframe(resp, section="hourly")
+arrays = to_arrays(resp, section="daily")
+to_csv(resp, "out.csv", section="hourly")
+ds = to_dataset(resp, section="hourly")   # xarray Dataset
+```
+
+---
+
+## Params
+
+Every variable you can request from an API is defined as a `StrEnum` in `openmeteopy.params`. Using these instead of raw strings gives you IDE autocomplete, catches typos at import time, and makes it easy to discover what's available without reading the Open-Meteo docs.
+
+Each enum member's value is exactly the string the API expects, so you can always drop down to a raw string if you need a variable that isn't in the enum yet.
+
+| Module | Classes |
+|--------|---------|
+| `params.forecast_vars` | `HourlyForecastVar`, `Minutely15ForecastVar`, `DailyForecastVar`, `CurrentForecastVar`, `ForecastModels` |
+| `params.archive_vars` | `HourlyArchiveVars`, `DailyArchiveVars`, `ArchiveModels` |
+| `params.marine_vars` | `HourlyMarineVars`, `Minutely15MarineVars`, `DailyMarineVars`, `CurrentMarineVars`, `MarineModels` |
+| `params.airquality_vars` | `HourlyAirQualityVars`, `CurrentAirQualityVars` |
+| `params.climate_vars` | `DailyClimateVars`, `ClimateModels` |
+| `params.ensemble_vars` | `HourlyEnsembleVars`, `DailyEnsembleVars`, `EnsembleModels` |
+| `params.flood_vars` | `DailyFloodVars`, `FloodModels` |
+| `params.satellite_vars` | `HourlySatelliteVars`, `DailySatelliteVars`, `SatelliteModels` |
+| `params.seasonal_vars` | `HourlyVars`, `DailySeasonalVars`, `WeeklySeasonalVars`, `MonthlySeasonalVars`, `SeasonalModels` |
+| `params.pressure_levels` | `PressureVar`, `pressure_level()`, `pressure_levels_range()` |
+| `params.solar` | `PanelOrientation` |
+| `params.units` | `TemperatureUnit`, `WindSpeedUnit`, `PrecipitationUnit`, `TimeFormat`, `CellSelection`, `LengthUnit` |
+
+```python
+from openmeteopy.params.forecast_vars import HourlyForecastVar
+
+# Autocomplete shows every available variable
+HourlyForecastVar.TEMPERATURE_2M        # "temperature_2m"
+HourlyForecastVar.WIND_SPEED_10M        # "wind_speed_10m"
+HourlyForecastVar.PRECIPITATION         # "precipitation"
+
+# Raw strings work anywhere an enum is accepted
+resp = api.get("Oslo", hourly=["temperature_2m", HourlyForecastVar.PRECIPITATION])
+```
+
+---
+
+## Units and options
+
+```python
+from openmeteopy.params.units import (
+    TemperatureUnit,    # CELSIUS, FAHRENHEIT
+    WindSpeedUnit,      # KMH, MS, MPH, KN
+    PrecipitationUnit,  # MM, INCH
+    TimeFormat,         # ISO8601, UNIXTIME
+    CellSelection,      # LAND, SEA, NEAREST
+    LengthUnit,         # METRIC, IMPERIAL
+)
+```
+
+---
+
+## Error handling
+
+```python
+from openmeteopy.core.exceptions import (
+    MeteoPyError,           # catch-all base class
+    APIError,               # 4xx from the API (has .status_code, .reason)
+    RateLimitError,         # 429 - subclass of APIError
+    ServerError,            # 5xx - subclass of APIError
+    GeocodingError,         # base for location errors
+    LocationNotFoundError,  # place name returned zero results (has .query)
+    ValidationError,        # bad parameters before any HTTP call
+    ConnectionError,        # network unreachable
+)
+
+from openmeteopy.api.forecast import ForecastAPI
+
+api = ForecastAPI()
+try:
+    resp = api.get("Atlantis", hourly=["temperature_2m"])
+except LocationNotFoundError as e:
+    print(f"Could not find: {e.query}")
+except RateLimitError:
+    print("Hit the rate limit - add an API key or slow down")
+except APIError as e:
+    print(f"API error {e.status_code}: {e.reason}")
+except MeteoPyError as e:
+    print(f"Something went wrong: {e}")
+```
+
+---
+
+## Commercial API key
+
+Open-Meteo offers a [commercial API](https://open-meteo.com/en/pricing) for higher rate limits. Pass the key to any API client:
+
+```python
+api = ForecastAPI(apikey="your-key-here")
+```
+
+---
+
+## Running the tests
+
+```bash
+pip install pytest pandas numpy xarray openpyxl
+pytest tests/ -v
+```
+
+143 tests, all passing.
+
+---
+
+## License
+
+MIT

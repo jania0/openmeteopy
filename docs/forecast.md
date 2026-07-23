@@ -1,4 +1,4 @@
-# Forecast API
+﻿# Forecast API
 
 **Endpoint URL:** `https://api.open-meteo.com/v1/forecast`
 
@@ -8,15 +8,15 @@
 
 The Forecast API provides weather data for any location on Earth with up to **16 days** of lead time. It supports four time resolutions simultaneously:
 
-- **Hourly** — 1-hour interval atmospheric variables at surface and upper-air levels
-- **15-minute** — high-frequency surface variables for detailed intraday analysis
-- **Daily** — daily aggregates (max/min temperature, precipitation sums, etc.)
-- **Current conditions** — a single snapshot of current weather
+- **Hourly** - 1-hour interval atmospheric variables at surface and upper-air levels
+- **15-minute** - high-frequency surface variables for detailed intraday analysis
+- **Daily** - daily aggregates (max/min temperature, precipitation sums, etc.)
+- **Current conditions** - a single snapshot of current weather
 
 Models range from global NWP (ECMWF IFS, GFS, ICON) to high-resolution regional models (HRRR, AROME, HARMONIE, etc.).
 
 ```python
-from api.forecast import ForecastAPI
+from openmeteopy.api.forecast import ForecastAPI
 
 api = ForecastAPI()
 # or with a commercial API key and custom timeout:
@@ -60,7 +60,7 @@ At least one of `hourly`, `daily`, `minutely_15`, or `current` must be supplied,
 Upper-air data is requested by including specially formatted variable strings in the `hourly` list. Use the `pressure_level()` helper to build them correctly.
 
 ```python
-from params.pressure_levels import PressureVar, pressure_level, pressure_levels_range
+from openmeteopy.params.pressure_levels import PressureVar, pressure_level, pressure_levels_range
 ```
 
 ### `pressure_level(variable, level) -> str`
@@ -127,7 +127,7 @@ All 19 levels in hPa, from near-surface to upper stratosphere:
 Global Tilted Irradiance (GTI) is the solar irradiance received on a panel surface. To request GTI variables, pass a `PanelOrientation` object to the `panel` parameter.
 
 ```python
-from params.solar import PanelOrientation
+from openmeteopy.params.solar import PanelOrientation
 ```
 
 ### `PanelOrientation(tilt, azimuth)`
@@ -190,8 +190,8 @@ Notable members: `BEST_MATCH`, `ECMWF_IFS`, `ECMWF_IFS025`, `ECMWF_AIFS025_SINGL
 ### Basic 7-day hourly forecast
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar, DailyForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -216,8 +216,8 @@ print(df.head())
 ### Current conditions
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import CurrentForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import CurrentForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -239,8 +239,8 @@ print(f"Feels like:  {resp.current['apparent_temperature']} {resp.current_units[
 ### Pressure-level sounding
 
 ```python
-from api.forecast import ForecastAPI
-from params.pressure_levels import PressureVar, pressure_levels_range
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.pressure_levels import PressureVar, pressure_levels_range
 
 api = ForecastAPI()
 resp = api.get(
@@ -260,9 +260,9 @@ print(df.filter(like="temperature").head())
 ### GTI for a rooftop solar installation
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
-from params.solar import PanelOrientation
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
+from openmeteopy.params.solar import PanelOrientation
 
 api = ForecastAPI()
 resp = api.get(
@@ -284,8 +284,8 @@ print(daily_gti)
 ### Selecting a specific weather model
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar, ForecastModels
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, ForecastModels
 
 api = ForecastAPI()
 resp = api.get(

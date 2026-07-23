@@ -1,9 +1,9 @@
-# Parameters Reference
+﻿# Parameters Reference
 
 This page documents all shared parameter types used across the meteopy API clients.
 
 ```python
-from params.units import (
+from openmeteopy.params.units import (
     TemperatureUnit,
     WindSpeedUnit,
     PrecipitationUnit,
@@ -11,14 +11,14 @@ from params.units import (
     CellSelection,
     LengthUnit,
 )
-from params.pressure_levels import (
+from openmeteopy.params.pressure_levels import (
     PressureVar,
     PRESSURE_LEVELS,
     PRESSURE_LEVEL_ALTITUDE,
     pressure_level,
     pressure_levels_range,
 )
-from params.solar import PanelOrientation
+from openmeteopy.params.solar import PanelOrientation
 ```
 
 ---
@@ -97,7 +97,7 @@ The set of atmospheric variables available at pressure levels. Pass a `PressureV
 All 19 valid pressure levels in hPa. Requesting a level not in this tuple raises `ValidationError`.
 
 ```python
-from params.pressure_levels import PRESSURE_LEVELS, PRESSURE_LEVEL_ALTITUDE
+from openmeteopy.params.pressure_levels import PRESSURE_LEVELS, PRESSURE_LEVEL_ALTITUDE
 print(PRESSURE_LEVELS)
 # (1000, 975, 950, 925, 900, 850, 800, 700, 600, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30)
 ```
@@ -131,7 +131,7 @@ print(PRESSURE_LEVELS)
 Build a single pressure-level variable string.
 
 ```python
-from params.pressure_levels import PressureVar, pressure_level
+from openmeteopy.params.pressure_levels import PressureVar, pressure_level
 
 pressure_level(PressureVar.TEMPERATURE, 850)      # "temperature_850hPa"
 pressure_level(PressureVar.WIND_SPEED, 500)       # "wind_speed_500hPa"
@@ -146,7 +146,7 @@ Raises `ValidationError` if `level` is not in `PRESSURE_LEVELS`.
 Build all valid pressure-level strings within the given inclusive range. Note: higher hPa = lower altitude.
 
 ```python
-from params.pressure_levels import PressureVar, pressure_levels_range
+from openmeteopy.params.pressure_levels import PressureVar, pressure_levels_range
 
 # All temperature levels from 850 hPa (1500 m) down to 1000 hPa (110 m)
 levels = pressure_levels_range(PressureVar.TEMPERATURE, 850, 1000)
@@ -166,7 +166,7 @@ rh_levels = pressure_levels_range(PressureVar.RELATIVE_HUMIDITY, 300, 500)
 Dataclass for specifying the physical orientation of a solar panel. Required when requesting GTI (Global Tilted Irradiance) variables from the Forecast or Satellite Radiation APIs.
 
 ```python
-from params.solar import PanelOrientation
+from openmeteopy.params.solar import PanelOrientation
 ```
 
 #### Fields
@@ -176,7 +176,7 @@ from params.solar import PanelOrientation
 | `tilt` | `float` | 0–90° or `nan` | Panel tilt from horizontal. `0` = flat/horizontal, `90` = perfectly vertical. Use `float("nan")` for a horizontal single-axis tracker (tilts on an up/down axis, always pointing toward the sun in elevation). |
 | `azimuth` | `float` | -180–180° or `nan` | Compass bearing the panel faces. `0` = south, `-90` = east, `90` = west, `±180` = north. Use `float("nan")` for a vertical single-axis tracker (rotates east/west to track the sun in azimuth). |
 
-If **both** `tilt` and `azimuth` are `nan`, a bi-axial tracker is assumed — the panel continuously faces the sun in both elevation and azimuth.
+If **both** `tilt` and `azimuth` are `nan`, a bi-axial tracker is assumed - the panel continuously faces the sun in both elevation and azimuth.
 
 #### Tracker modes summary
 
@@ -191,7 +191,7 @@ If **both** `tilt` and `azimuth` are `nan`, a bi-axial tracker is assumed — th
 
 #### `to_params() -> dict`
 
-Returns `{"tilt": ..., "azimuth": ...}` — the flat dictionary that the API query builder merges into the HTTP request.
+Returns `{"tilt": ..., "azimuth": ...}` - the flat dictionary that the API query builder merges into the HTTP request.
 
 ```python
 panel = PanelOrientation(tilt=35, azimuth=0)
@@ -202,7 +202,7 @@ print(panel.to_params())  # {'tilt': 35, 'azimuth': 0}
 
 ```python
 import math
-from params.solar import PanelOrientation
+from openmeteopy.params.solar import PanelOrientation
 
 # Fixed south-facing panel at 35° for Toronto
 fixed = PanelOrientation(tilt=35, azimuth=0)

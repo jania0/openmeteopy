@@ -1,4 +1,4 @@
-# Satellite Radiation API
+﻿# Satellite Radiation API
 
 **Endpoint URL:** `https://satellite-radiation-api.open-meteo.com/v1/satellite-radiation`
 
@@ -6,12 +6,12 @@
 
 ## Overview
 
-The Satellite Radiation API provides **satellite-observed solar radiation** measurements and derived products. Unlike NWP-modelled radiation, the data originates from direct satellite observations — primarily from geostationary satellites such as:
+The Satellite Radiation API provides **satellite-observed solar radiation** measurements and derived products. Unlike NWP-modelled radiation, the data originates from direct satellite observations - primarily from geostationary satellites such as:
 
-- **MSG SEVIRI** (Meteosat Second Generation) — Europe, Africa, Middle East
-- **Himawari** (JMA/JAXA) — Asia, Pacific
-- **MTG FCI** (Meteosat Third Generation, Flexible Combined Imager) — newer operational series
-- **SARAH-3** (EUMETSAT CM SAF) — Europe and Africa, 1983–present
+- **MSG SEVIRI** (Meteosat Second Generation) - Europe, Africa, Middle East
+- **Himawari** (JMA/JAXA) - Asia, Pacific
+- **MTG FCI** (Meteosat Third Generation, Flexible Combined Imager) - newer operational series
+- **SARAH-3** (EUMETSAT CM SAF) - Europe and Africa, 1983–present
 
 These datasets provide historical archives of actual measured irradiance, making them ideal for:
 
@@ -21,14 +21,14 @@ These datasets provide historical archives of actual measured irradiance, making
 - Photovoltaic performance modelling with GTI
 
 ```python
-from api.satellite import SatelliteRadiationAPI
+from openmeteopy.api.satellite import SatelliteRadiationAPI
 
 api = SatelliteRadiationAPI()
 ```
 
 > **Note:** `api/satellite.py` is not yet in the repository. The variable enums and models are defined in `params/satellite_vars.py`. The documentation below reflects the intended interface.
 
-## `SatelliteRadiationAPI.get()` — expected parameters
+## `SatelliteRadiationAPI.get()` - expected parameters
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -47,23 +47,23 @@ api = SatelliteRadiationAPI()
 | Member | API string | Coverage / Description |
 |---|---|---|
 | `SATELLITE_RADIATION_SEAMLESS` | `"satellite_radiation_seamless"` | Automatic best-fit blend of all available satellite sources. |
-| `DWD_SIS_EUROPE_AFRICA_V4` | `"dwd_sis_europe_africa_v4"` | DWD Surface Incoming Shortwave — Europe and Africa. |
-| `EUMETSAT_LSA_SAF_MSG` | `"eumetsat_lsa_saf_msg"` | EUMETSAT LSA-SAF from MSG SEVIRI — Europe, Africa, Middle East. |
-| `EUMETSAT_LSA_SAF_IODC` | `"eumetsat_lsa_saf_iodc"` | EUMETSAT LSA-SAF Indian Ocean Data Coverage — Indian Ocean, parts of Asia. |
-| `EUMETSAT_SARAH3` | `"eumetsat_sarah3"` | EUMETSAT CM SAF SARAH-3 — Europe and Africa, 1983–present. |
-| `JMA_JAXA_HIMAWARI` | `"jma_jaxa_himawari"` | JMA/JAXA Himawari — Asia and Pacific. |
-| `JMA_JAXA_MTG_FCI` | `"jma_jaxa_mtg_fci"` | JMA/JAXA Meteosat Third Generation FCI — next-generation European series. |
+| `DWD_SIS_EUROPE_AFRICA_V4` | `"dwd_sis_europe_africa_v4"` | DWD Surface Incoming Shortwave - Europe and Africa. |
+| `EUMETSAT_LSA_SAF_MSG` | `"eumetsat_lsa_saf_msg"` | EUMETSAT LSA-SAF from MSG SEVIRI - Europe, Africa, Middle East. |
+| `EUMETSAT_LSA_SAF_IODC` | `"eumetsat_lsa_saf_iodc"` | EUMETSAT LSA-SAF Indian Ocean Data Coverage - Indian Ocean, parts of Asia. |
+| `EUMETSAT_SARAH3` | `"eumetsat_sarah3"` | EUMETSAT CM SAF SARAH-3 - Europe and Africa, 1983–present. |
+| `JMA_JAXA_HIMAWARI` | `"jma_jaxa_himawari"` | JMA/JAXA Himawari - Asia and Pacific. |
+| `JMA_JAXA_MTG_FCI` | `"jma_jaxa_mtg_fci"` | JMA/JAXA Meteosat Third Generation FCI - next-generation European series. |
 
 ## `HourlySatelliteVars`
 
 | Member | API string | Description |
 |---|---|---|
-| `SHORTWAVE_RADIATION` | `"shortwave_radiation"` | Global horizontal irradiance (W/m²) — integrated over hour |
+| `SHORTWAVE_RADIATION` | `"shortwave_radiation"` | Global horizontal irradiance (W/m²) - integrated over hour |
 | `DIRECT_RADIATION` | `"direct_radiation"` | Direct horizontal irradiance (W/m²) |
 | `DIFFUSE_RADIATION` | `"diffuse_radiation"` | Diffuse horizontal irradiance (W/m²) |
 | `DIRECT_NORMAL_IRRADIANCE` | `"direct_normal_irradiance"` | DNI (W/m²) |
 | `SHORTWAVE_RADIATION_CLEAR_SKY` | `"shortwave_radiation_clear_sky"` | Clear-sky GHI (W/m²) |
-| `GLOBAL_TILTED_IRRADIANCE` | `"global_tilted_irradiance"` | GTI on panel surface (W/m²) — requires `panel` |
+| `GLOBAL_TILTED_IRRADIANCE` | `"global_tilted_irradiance"` | GTI on panel surface (W/m²) - requires `panel` |
 | `TERRESTRIAL_RADIATION` | `"terrestrial_radiation"` | Extraterrestrial radiation (W/m²) |
 | `SHORTWAVE_RADIATION_INSTANT` | `"shortwave_radiation_instant"` | Instantaneous GHI (W/m²) |
 | `DIRECT_RADIATION_INSTANT` | `"direct_radiation_instant"` | Instantaneous direct horizontal (W/m²) |
@@ -90,20 +90,20 @@ api = SatelliteRadiationAPI()
 Requesting `GLOBAL_TILTED_IRRADIANCE` or `GLOBAL_TILTED_IRRADIANCE_INSTANT` requires a `PanelOrientation` object, the same as in the Forecast API.
 
 ```python
-from params.solar import PanelOrientation
+from openmeteopy.params.solar import PanelOrientation
 
 panel = PanelOrientation(tilt=35, azimuth=0)  # south-facing, 35° tilt
 ```
 
-See [Parameters Reference — Solar](params.md#solar-panel-orientation) for all orientation modes including tracker configurations.
+See [Parameters Reference - Solar](params.md#solar-panel-orientation) for all orientation modes including tracker configurations.
 
 ## Code examples
 
 ### Historical solar resource assessment
 
 ```python
-from api.satellite import SatelliteRadiationAPI
-from params.satellite_vars import HourlySatelliteVars, DailySatelliteVars, SatelliteModels
+from openmeteopy.api.satellite import SatelliteRadiationAPI
+from openmeteopy.params.satellite_vars import HourlySatelliteVars, DailySatelliteVars, SatelliteModels
 
 api = SatelliteRadiationAPI()
 resp = api.get(
@@ -132,9 +132,9 @@ print(f"Annual GHI: {annual_ghi:.0f} MJ/m² ({annual_ghi / 3.6:.0f} kWh/m²)")
 ### GTI for tilted solar panels
 
 ```python
-from api.satellite import SatelliteRadiationAPI
-from params.satellite_vars import HourlySatelliteVars, SatelliteModels
-from params.solar import PanelOrientation
+from openmeteopy.api.satellite import SatelliteRadiationAPI
+from openmeteopy.params.satellite_vars import HourlySatelliteVars, SatelliteModels
+from openmeteopy.params.solar import PanelOrientation
 
 api = SatelliteRadiationAPI()
 resp = api.get(
@@ -159,8 +159,8 @@ print(daily_gti)
 ### Compare clear-sky vs. actual irradiance
 
 ```python
-from api.satellite import SatelliteRadiationAPI
-from params.satellite_vars import HourlySatelliteVars
+from openmeteopy.api.satellite import SatelliteRadiationAPI
+from openmeteopy.params.satellite_vars import HourlySatelliteVars
 
 api = SatelliteRadiationAPI()
 resp = api.get(

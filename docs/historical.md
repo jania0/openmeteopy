@@ -1,4 +1,4 @@
-# Historical Weather API
+﻿# Historical Weather API
 
 **Endpoint URL:** `https://archive-api.open-meteo.com/v1/archive`
 
@@ -8,10 +8,10 @@
 
 The Historical Weather API gives access to ERA5 reanalysis data from **1940** to approximately **5 days before today**. ERA5 is produced by the European Centre for Medium-Range Weather Forecasts (ECMWF) and covers the entire globe at 25 km resolution. It is the most widely used reanalysis dataset in climate science and operational meteorology.
 
-A date range is **required** for both classes — unlike the Forecast API there is no default window.
+A date range is **required** for both classes - unlike the Forecast API there is no default window.
 
 ```python
-from api.historical import HistoricalAPI, HistoricalForecastAPI
+from openmeteopy.api.historical import HistoricalAPI, HistoricalForecastAPI
 ```
 
 ## HistoricalAPI
@@ -88,8 +88,8 @@ Comprehensive daily aggregates: temperature (mean/max/min), precipitation, wind,
 ### Monthly temperature record for 2023
 
 ```python
-from api.historical import HistoricalAPI
-from params.archive_vars import HourlyArchiveVars, DailyArchiveVars
+from openmeteopy.api.historical import HistoricalAPI
+from openmeteopy.params.archive_vars import HourlyArchiveVars, DailyArchiveVars
 
 api = HistoricalAPI()
 resp = api.get(
@@ -108,8 +108,8 @@ print(df["temperature_2m_max"].resample("ME").mean())
 ### Fetch ERA5 ensemble spread for uncertainty quantification
 
 ```python
-from api.historical import HistoricalAPI
-from params.archive_vars import HourlyArchiveVars, ArchiveModels
+from openmeteopy.api.historical import HistoricalAPI
+from openmeteopy.params.archive_vars import HourlyArchiveVars, ArchiveModels
 
 api = HistoricalAPI()
 resp = api.get(
@@ -133,8 +133,8 @@ print(df[["temperature_2m", "temp_lower", "temp_upper"]].head())
 ### Near-realtime reanalysis with HistoricalForecastAPI
 
 ```python
-from api.historical import HistoricalForecastAPI
-from params.archive_vars import HourlyArchiveVars
+from openmeteopy.api.historical import HistoricalForecastAPI
+from openmeteopy.params.archive_vars import HourlyArchiveVars
 
 api = HistoricalForecastAPI()
 resp = api.get(
@@ -155,8 +155,8 @@ resp.to_csv("recent_analysis.csv", section="hourly")
 ### Long-period solar radiation climatology
 
 ```python
-from api.historical import HistoricalAPI
-from params.archive_vars import DailyArchiveVars
+from openmeteopy.api.historical import HistoricalAPI
+from openmeteopy.params.archive_vars import DailyArchiveVars
 
 api = HistoricalAPI()
 resp = api.get(

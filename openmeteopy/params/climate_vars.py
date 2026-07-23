@@ -1,0 +1,31 @@
+﻿from enum import StrEnum
+
+class DailyClimateVars(StrEnum):
+    TEMPERATURE_2M_MEAN                 = "temperature_2m_mean"
+    TEMPERATURE_2M_MAX                  = "temperature_2m_max"
+    TEMPERATURE_2M_MIN                  = "temperature_2m_min"
+    WIND_SPEED_10M_MEAN                 = "wind_speed_10m_mean"
+    WIND_SPEED_10M_MAX                  = "wind_speed_10m_max"
+    CLOUD_COVER_MEAN                    = "cloud_cover_mean"
+    SHORTWAVE_RADIATION_SUM             = "shortwave_radiation_sum"
+    RELATIVE_HUMIDITY_2M_MEAN           = "relative_humidity_2m_mean"
+    RELATIVE_HUMIDITY_2M_MAX            = "relative_humidity_2m_max"
+    RELATIVE_HUMIDITY_2M_MIN            = "relative_humidity_2m_min"
+    DEW_POINT_2M_MEAN                   = "dew_point_2m_mean"
+    DEW_POINT_2M_MIN                    = "dew_point_2m_min"
+    DEW_POINT_2M_MAX                    = "dew_point_2m_max"
+    PRECIPITATION_SUM                   = "precipitation_sum"
+    RAIN_SUM                            = "rain_sum"
+    SNOWFALL_SUM                        = "snowfall_sum"
+    PRESSURE_MSL_MEAN                   = "pressure_msl_mean"
+    SOIL_MOISTURE_0_TO_10CM_MEAN        = "soil_moisture_0_to_10cm_mean"
+    ET0_FAO_EVAPOTRANSPIRATION_SUM      = "et0_fao_evapotranspiration_sum"
+
+class ClimateModels(StrEnum):
+    CMCC_CM2_VHR4                       = "CMCC_CM2_VHR4"
+    FGOALS_F3_H                         = "FGOALS_f3_H"
+    HIRAM_SIT_HR                        = "HiRAM_SIT_HR"
+    MRI_AGCM3_2_S                       = "MRI_AGCM3_2_S"
+    EC_EARTH3P_HR                       = "EC_Earth3P_HR"
+    MPI_ESM1_2_XR                       = "MPI_ESM1_2_XR"
+    NICAM16_8S                          = "NICAM16_8S"

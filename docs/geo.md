@@ -1,4 +1,4 @@
-# Geocoding & Elevation APIs
+﻿# Geocoding & Elevation APIs
 
 ## Geocoding API
 
@@ -9,7 +9,7 @@
 The GeocodingAPI provides fuzzy place-name search backed by the GeoNames database. It is used automatically by all weather API clients when you pass a string as `location`, but you can also call it directly to explore or disambiguate locations.
 
 ```python
-from api.geo import GeocodingAPI
+from openmeteopy.api.geo import GeocodingAPI
 
 api = GeocodingAPI()
 ```
@@ -51,7 +51,7 @@ Search by place name and return **all** matching results. Useful when a name is 
 | `language` | `str` | `"en"` | BCP-47 language code. |
 | `country_code` | `str \| None` | `None` | ISO-3166-1 alpha-2 country filter. |
 
-**Returns:** `list[Location]` — possibly empty (does not raise `LocationNotFoundError`).
+**Returns:** `list[Location]` - possibly empty (does not raise `LocationNotFoundError`).
 
 **Raises:** `ValidationError` for invalid `name` or `count`.
 
@@ -81,7 +81,7 @@ print(loc.name, loc.latitude, loc.longitude)
 `Location` objects are returned by all `GeocodingAPI` methods and are imported from `api.geo`.
 
 ```python
-from api.geo import Location
+from openmeteopy.api.geo import Location
 ```
 
 ### Attributes
@@ -112,7 +112,7 @@ from api.geo import Location
 The ElevationAPI returns terrain elevation from the **Copernicus DEM 2021** (GLO-90) dataset at approximately 90 m horizontal resolution. Supports scalar and batch lookups.
 
 ```python
-from api.geo import ElevationAPI
+from openmeteopy.api.geo import ElevationAPI
 
 api = ElevationAPI()
 ```
@@ -149,15 +149,15 @@ print(elevs)  # [76.0, 35.0, 37.0]
 ### Resolve a location and use coordinates in a weather call
 
 ```python
-from api.geo import GeocodingAPI
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.api.geo import GeocodingAPI
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 geo = GeocodingAPI()
 weather = ForecastAPI()
 
 loc = geo.search("Banff", country_code="CA")
-print(f"{loc.name}, {loc.admin1} — {loc.latitude:.4f}, {loc.longitude:.4f}")
+print(f"{loc.name}, {loc.admin1} - {loc.latitude:.4f}, {loc.longitude:.4f}")
 print(f"Elevation: {loc.elevation} m   Timezone: {loc.timezone}")
 
 resp = weather.get(
@@ -173,7 +173,7 @@ print(df.head())
 ### Disambiguate multiple matching cities
 
 ```python
-from api.geo import GeocodingAPI
+from openmeteopy.api.geo import GeocodingAPI
 
 api = GeocodingAPI()
 results = api.search_all("London", count=10)
@@ -185,7 +185,7 @@ for loc in results:
 ### Batch elevation lookup for a list of sites
 
 ```python
-from api.geo import ElevationAPI
+from openmeteopy.api.geo import ElevationAPI
 
 api = ElevationAPI()
 

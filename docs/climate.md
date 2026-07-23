@@ -1,4 +1,4 @@
-# Climate Change Projections API
+﻿# Climate Change Projections API
 
 **Endpoint URL:** `https://climate-api.open-meteo.com/v1/climate`
 
@@ -6,19 +6,19 @@
 
 ## Overview
 
-The Climate Change Projections API provides **daily climate data from 1950 to 2050** based on CMIP6 high-resolution global climate models (GCMs). The models are downscaled to approximately **25 km** horizontal resolution, making them suitable for regional impact studies.
+The Climate Change Projections API provides **daily climate data from 1950 to 2050** based on CMIP6 high-resolution global climate models (GCMs). The models are downscaled to a **10 km** horizontal resolution, making them suitable for regional impact studies.
 
-Intended use cases include:
+Some possible use cases include:
 
 - Long-term climate trend analysis
 - Climate change impact assessments
 - Agricultural planning and adaptation studies
 - Infrastructure design for future climate conditions
 
-Unlike the weather forecast and historical APIs, this endpoint requires `daily` variables, `start_date`, and `end_date` to all be specified — there are no defaults.
+Unlike the weather forecast and historical APIs, this endpoint requires `daily` variables, `start_date`, and `end_date` to all be specified - there are no defaults.
 
 ```python
-from api.climate import ClimateAPI
+from openmeteopy.api.climate import ClimateAPI
 
 api = ClimateAPI()
 ```
@@ -84,8 +84,8 @@ Seven CMIP6 high-resolution models are available. When multiple models are reque
 ### Temperature trend for 2040–2050
 
 ```python
-from api.climate import ClimateAPI
-from params.climate_vars import DailyClimateVars, ClimateModels
+from openmeteopy.api.climate import ClimateAPI
+from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 resp = api.get(
@@ -108,8 +108,8 @@ print(annual_mean)
 ### Multi-model ensemble comparison
 
 ```python
-from api.climate import ClimateAPI
-from params.climate_vars import DailyClimateVars, ClimateModels
+from openmeteopy.api.climate import ClimateAPI
+from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 resp = api.get(
@@ -134,8 +134,8 @@ print(df.head())
 ### Historical baseline vs. future projection
 
 ```python
-from api.climate import ClimateAPI
-from params.climate_vars import DailyClimateVars, ClimateModels
+from openmeteopy.api.climate import ClimateAPI
+from openmeteopy.params.climate_vars import DailyClimateVars, ClimateModels
 
 api = ClimateAPI()
 

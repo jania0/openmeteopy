@@ -1,9 +1,9 @@
-# WeatherResponse
+﻿# WeatherResponse
 
 `WeatherResponse` wraps the raw JSON body returned by any OpenMeteo weather endpoint (Forecast, Historical, Ensemble, Climate, Marine, Air Quality, Satellite Radiation, Flood, and Seasonal). Every API `.get()` call returns one.
 
 ```python
-from core.response import WeatherResponse
+from openmeteopy.core.response import WeatherResponse
 ```
 
 ## Attributes
@@ -77,15 +77,15 @@ Converts a data section to a `pandas.DataFrame` indexed by `DatetimeIndex`.
 |---|---|---|---|
 | `section` | `str` | `"hourly"` | One of `"hourly"`, `"daily"`, `"minutely_15"`, or `"current"`. |
 
-**Returns:** `pd.DataFrame` — indexed by `time` as `DatetimeIndex` for time-series sections; a single-row DataFrame for `"current"`.
+**Returns:** `pd.DataFrame` - indexed by `time` as `DatetimeIndex` for time-series sections; a single-row DataFrame for `"current"`.
 
 **Raises:**
 - `ImportError` if pandas is not installed.
 - `ValueError` if the requested section contains no data.
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar, DailyForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -167,6 +167,42 @@ Writes a data section to an Excel `.xlsx` file. Requires `openpyxl` (`pip instal
 resp.to_excel("toronto_forecast.xlsx", section="hourly")
 ```
 
+### xarray: `to_dataset()` and `to_dataset_all()`
+
+xarray conversion is available via the standalone formatters module (requires `pip install xarray numpy`).
+
+**`to_dataset(response, section="hourly")`** converts one section to an `xr.Dataset` with a `"time"` coordinate and one data variable per field. Location and timezone metadata are stored in `dataset.attrs`.
+
+```python
+from openmeteopy.formatters import to_dataset
+
+ds = to_dataset(resp, section="hourly")
+# <xarray.Dataset>
+# Dimensions:  (time: 168)
+# Coordinates:
+#   * time     (time) datetime64[s] ...
+# Data variables:
+#     temperature_2m  (time) float64 ...
+# Attributes:
+#     latitude:   43.65
+#     longitude:  -79.38
+#     timezone:   America/Toronto
+
+print(ds["temperature_2m"].values)
+```
+
+**`to_dataset_all(response)`** merges all available sections into a single Dataset. If the same variable name appears in more than one section, it is prefixed with the section name (e.g. `hourly_temperature_2m`) to avoid collisions. Each section gets its own time coordinate (`time`, `time_daily`, etc.).
+
+```python
+from openmeteopy.formatters.xarray_fmt import to_dataset_all
+
+ds = to_dataset_all(resp)
+```
+
+**Raises:** `ImportError` if xarray or numpy is not installed; `ValueError` if the requested section contains no data.
+
+---
+
 ## String representation
 
 `repr(resp)` gives a compact summary:
@@ -178,8 +214,8 @@ WeatherResponse(loc=43.6500,-79.3800; hourly×168, daily×7)
 ## Complete example
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar, DailyForecastVar, CurrentForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar, CurrentForecastVar
 
 api = ForecastAPI()
 resp = api.get(

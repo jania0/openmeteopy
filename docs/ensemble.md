@@ -1,4 +1,4 @@
-# Ensemble Forecast API
+﻿# Ensemble Forecast API
 
 **Endpoint URL:** `https://ensemble-api.open-meteo.com/v1/ensemble`
 
@@ -12,11 +12,11 @@ Key characteristics:
 
 - Up to **35 days** of forecast lead time (depending on model)
 - Hourly and daily resolutions
-- **`models` is required** — no default model is applied
+- **`models` is required** - no default model is applied
 - Spread variables (standard deviation across members) are available for many variables
 
 ```python
-from api.ensemble import EnsembleAPI
+from openmeteopy.api.ensemble import EnsembleAPI
 
 api = EnsembleAPI()
 ```
@@ -86,7 +86,7 @@ Daily aggregates: temperature (mean/min/max), apparent temperature, wind speed a
 Requesting a spread variable alongside its mean gives you a confidence interval. The spread represents one standard deviation (±1σ) of the ensemble distribution.
 
 ```python
-from params.ensemble_vars import HourlyEnsembleVars
+from openmeteopy.params.ensemble_vars import HourlyEnsembleVars
 
 hourly=[
     HourlyEnsembleVars.TEMPERATURE_2M,
@@ -97,8 +97,8 @@ hourly=[
 ## Code example
 
 ```python
-from api.ensemble import EnsembleAPI
-from params.ensemble_vars import HourlyEnsembleVars, DailyEnsembleVars, EnsembleModels
+from openmeteopy.api.ensemble import EnsembleAPI
+from openmeteopy.params.ensemble_vars import HourlyEnsembleVars, DailyEnsembleVars, EnsembleModels
 
 api = EnsembleAPI()
 

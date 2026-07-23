@@ -1,9 +1,9 @@
-# Exceptions
+﻿# Exceptions
 
 All exceptions raised by meteopy are subclasses of `MeteoPyError`. Import them from `core.exceptions`.
 
 ```python
-from core.exceptions import (
+from openmeteopy.core.exceptions import (
     MeteoPyError,
     APIError,
     RateLimitError,
@@ -33,9 +33,9 @@ MeteoPyError
 The base class for every exception in the library. Catch this to handle any meteopy error in a single `except` clause.
 
 ```python
-from core.exceptions import MeteoPyError
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import MeteoPyError
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 try:
     resp = ForecastAPI().get(
@@ -48,7 +48,7 @@ except MeteoPyError as e:
 
 ## APIError
 
-Raised when the OpenMeteo server returns an HTTP error response (typically HTTP 400 with a JSON body containing `"error": true`).
+Raised when the OpenMeteo server returns an HTTP error response.
 
 **Attributes:**
 
@@ -58,9 +58,9 @@ Raised when the OpenMeteo server returns an HTTP error response (typically HTTP 
 | `reason` | `str \| None` | The `"reason"` field from the OpenMeteo JSON error body. |
 
 ```python
-from core.exceptions import APIError
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import APIError
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 try:
     resp = ForecastAPI().get(
@@ -76,12 +76,12 @@ except APIError as e:
 A subclass of `APIError` raised on HTTP 429 (Too Many Requests). Indicates you have exceeded the OpenMeteo free-tier rate limit. Consider adding a commercial API key or spacing out requests.
 
 ```python
-from core.exceptions import RateLimitError
+from openmeteopy.core.exceptions import RateLimitError
 
 try:
     resp = api.get(...)
 except RateLimitError:
-    print("Rate limit hit — slow down requests or upgrade your plan.")
+    print("Rate limit hit - slow down requests or upgrade your plan.")
 ```
 
 ## ServerError
@@ -89,7 +89,7 @@ except RateLimitError:
 A subclass of `APIError` raised on HTTP 5xx responses. Indicates a server-side problem at OpenMeteo. The `status_code` attribute carries the exact HTTP status (500, 502, 503, etc.).
 
 ```python
-from core.exceptions import ServerError
+from openmeteopy.core.exceptions import ServerError
 
 try:
     resp = api.get(...)
@@ -112,9 +112,9 @@ A subclass of `GeocodingError` raised when the Geocoding API returns zero result
 | `query` | `str` | The place-name string that produced no results. |
 
 ```python
-from core.exceptions import LocationNotFoundError
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import LocationNotFoundError
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 try:
     resp = ForecastAPI().get(
@@ -137,9 +137,9 @@ Raised before any HTTP request is made when parameters fail pre-flight validatio
 - Invalid pressure level value passed to `pressure_level()`
 
 ```python
-from core.exceptions import ValidationError
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import ValidationError
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 try:
     resp = ForecastAPI().get(
@@ -156,9 +156,9 @@ except ValidationError as e:
 Raised when meteopy cannot reach the OpenMeteo servers. Wraps `requests.exceptions.ConnectionError` and `requests.exceptions.Timeout`. Check network connectivity or the `timeout` parameter on the API client constructor.
 
 ```python
-from core.exceptions import ConnectionError as MeteoPyConnectionError
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import ConnectionError as MeteoPyConnectionError
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 try:
     # Short timeout to demonstrate
@@ -176,9 +176,9 @@ except MeteoPyConnectionError as e:
 ## Comprehensive example
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
-from core.exceptions import (
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
+from openmeteopy.core.exceptions import (
     ValidationError,
     LocationNotFoundError,
     RateLimitError,
@@ -201,7 +201,7 @@ except ValidationError as e:
 except LocationNotFoundError as e:
     print(f"Location not found: {e.query!r}")
 except RateLimitError:
-    print("Rate limited — retry after a delay.")
+    print("Rate limited - retry after a delay.")
 except ServerError as e:
     print(f"Server error HTTP {e.status_code}")
 except APIError as e:

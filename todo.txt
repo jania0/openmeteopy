@@ -1,4 +1,0 @@
-- figure out what params work for what re: hourly/daily/minutely/current for forecast
-- contribute to openmeteo docs/site to reflect this
-
-

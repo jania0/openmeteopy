@@ -1,4 +1,4 @@
-# Air Quality API
+﻿# Air Quality API
 
 **Endpoint URL:** `https://air-quality-api.open-meteo.com/v1/air-quality`
 
@@ -6,17 +6,17 @@
 
 ## Overview
 
-The Air Quality API provides hourly air quality forecasts and current conditions for any location worldwide. Data comes from the **Copernicus Atmosphere Monitoring Service (CAMS)** — the EU's operational atmosphere monitoring system — covering pollutant concentrations, pollen counts, and standardised air quality indices (AQI).
+The Air Quality API provides hourly air quality forecasts and current conditions for any location worldwide. Data comes from the **Copernicus Atmosphere Monitoring Service (CAMS)**, the EU's operational atmosphere monitoring system, covering pollutant concentrations, pollen counts, and standardised air quality indices (AQI).
 
 Key characteristics:
 
-- Up to **5 days** of forecast lead time
+- Up to **7 days** of forecast lead time
 - Hourly and current-conditions resolutions
 - European and global CAMS domains
 - European AQI and United States AQI calculations included
 
 ```python
-from api.air_quality import AirQualityAPI
+from openmeteopy.api.air_quality import AirQualityAPI
 
 api = AirQualityAPI()
 ```
@@ -118,8 +118,8 @@ Values: 0–500, following the US EPA AQI scale.
 ### Hourly pollution forecast for Paris
 
 ```python
-from api.air_quality import AirQualityAPI
-from params.airquality_vars import HourlyAirQualityVars
+from openmeteopy.api.air_quality import AirQualityAPI
+from openmeteopy.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -142,8 +142,8 @@ print(df[["pm2_5", "pm10", "nitrogen_dioxide", "european_aqi"]].head(24))
 ### Current air quality conditions
 
 ```python
-from api.air_quality import AirQualityAPI
-from params.airquality_vars import HourlyAirQualityVars
+from openmeteopy.api.air_quality import AirQualityAPI
+from openmeteopy.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -166,8 +166,8 @@ print(f"UV Index: {resp.current['uv_index']}")
 ### Pollen forecast for allergy season
 
 ```python
-from api.air_quality import AirQualityAPI
-from params.airquality_vars import HourlyAirQualityVars
+from openmeteopy.api.air_quality import AirQualityAPI
+from openmeteopy.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(
@@ -189,8 +189,8 @@ print(df.head(48))
 ### Historical air quality with date range
 
 ```python
-from api.air_quality import AirQualityAPI
-from params.airquality_vars import HourlyAirQualityVars
+from openmeteopy.api.air_quality import AirQualityAPI
+from openmeteopy.params.airquality_vars import HourlyAirQualityVars
 
 api = AirQualityAPI()
 resp = api.get(

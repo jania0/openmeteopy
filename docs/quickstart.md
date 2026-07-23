@@ -1,4 +1,4 @@
-# Quickstart
+﻿# Quickstart
 
 All examples use Toronto (latitude 43.65, longitude -79.38) as the example location.
 
@@ -7,8 +7,8 @@ All examples use Toronto (latitude 43.65, longitude -79.38) as the example locat
 Pass a place-name string instead of coordinates; meteopy resolves it automatically via the Geocoding API.
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -26,8 +26,8 @@ for time, temp in zip(resp.hourly["time"], resp.hourly["temperature_2m"]):
 Use `start_date` and `end_date` to retrieve a specific historical or forecast window.
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import DailyForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import DailyForecastVar
 
 api = ForecastAPI()
 resp = api.get(
@@ -51,8 +51,8 @@ for day, hi, lo in zip(
 The `pressure_level()` helper builds the correctly formatted variable string for upper-air data.
 
 ```python
-from api.forecast import ForecastAPI
-from params.pressure_levels import PressureVar, pressure_level, pressure_levels_range
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.pressure_levels import PressureVar, pressure_level, pressure_levels_range
 
 api = ForecastAPI()
 resp = api.get(
@@ -74,9 +74,9 @@ print(resp.hourly.keys())
 Supply a `PanelOrientation` to request Global Tilted Irradiance (GTI) for a fixed or tracked panel.
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar
-from params.solar import PanelOrientation
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar
+from openmeteopy.params.solar import PanelOrientation
 
 api = ForecastAPI()
 
@@ -102,8 +102,8 @@ for time, gti in zip(resp.hourly["time"], resp.hourly["global_tilted_irradiance"
 `WeatherResponse.to_pandas()` returns a `DatetimeIndex`-indexed DataFrame. `to_csv()` writes it directly to disk.
 
 ```python
-from api.forecast import ForecastAPI
-from params.forecast_vars import HourlyForecastVar, DailyForecastVar
+from openmeteopy.api.forecast import ForecastAPI
+from openmeteopy.params.forecast_vars import HourlyForecastVar, DailyForecastVar
 
 api = ForecastAPI()
 resp = api.get(

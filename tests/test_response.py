@@ -1,4 +1,4 @@
-"""Tests for core.response.WeatherResponse."""
+﻿"""Tests for core.response.WeatherResponse."""
 
 import sys
 import os
@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from core.response import WeatherResponse
+from openmeteopy.core.response import WeatherResponse
 
 
 # ---------------------------------------------------------------------------

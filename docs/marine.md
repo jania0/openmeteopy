@@ -1,4 +1,4 @@
-# Marine Forecast API
+﻿# Marine Forecast API
 
 **Endpoint URL:** `https://marine-api.open-meteo.com/v1/marine`
 
@@ -8,15 +8,15 @@
 
 The Marine Forecast API provides ocean wave, swell, current, and sea surface data for coastal and offshore locations worldwide. It supports four time resolutions:
 
-- **Hourly** — detailed wave and current forecasts
-- **Daily** — daily peak values (maximum wave height, dominant direction, etc.)
-- **15-minute** — high-frequency ocean current and sea level data
-- **Current conditions** — a real-time snapshot
+- **Hourly** - detailed wave and current forecasts
+- **Daily** - daily peak values (maximum wave height, dominant direction, etc.)
+- **15-minute** - high-frequency ocean current and sea level data
+- **Current conditions** - a real-time snapshot
 
-Forecast lead time is up to **8 days**. The API does not include atmospheric wind variables — use the Forecast API for those.
+Forecast lead time is up to **16 days**. The API does not include atmospheric wind variables - use the Forecast API for those.
 
 ```python
-from api.marine import MarineAPI
+from openmeteopy.api.marine import MarineAPI
 
 api = MarineAPI()
 ```
@@ -103,15 +103,15 @@ High-frequency subset: `OCEAN_CURRENT_VELOCITY`, `OCEAN_CURRENT_DIRECTION`, `SEA
 ## Code example
 
 ```python
-from api.marine import MarineAPI
-from params.marine_vars import (
+from openmeteopy.api.marine import MarineAPI
+from openmeteopy.params.marine_vars import (
     HourlyMarineVars,
     DailyMarineVars,
     CurrentMarineVars,
     Minutely15MarineVars,
     MarineModels,
 )
-from params.units import LengthUnit
+from openmeteopy.params.units import LengthUnit
 
 api = MarineAPI()
 
@@ -155,8 +155,8 @@ print(daily_df[["wave_height_max", "swell_wave_height_max"]])
 ### Surfing spot check with 15-minute sea level
 
 ```python
-from api.marine import MarineAPI
-from params.marine_vars import HourlyMarineVars, Minutely15MarineVars
+from openmeteopy.api.marine import MarineAPI
+from openmeteopy.params.marine_vars import HourlyMarineVars, Minutely15MarineVars
 
 api = MarineAPI()
 resp = api.get(

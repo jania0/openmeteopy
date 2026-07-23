@@ -1,4 +1,4 @@
-# Seasonal Forecast API
+﻿# Seasonal Forecast API
 
 **Endpoint URL:** `https://seasonal-api.open-meteo.com/v1/seasonal`
 
@@ -10,20 +10,20 @@ The Seasonal Forecast API provides long-range probabilistic outlooks from **Cope
 
 Four time resolutions are supported:
 
-- **Hourly** — subdaily atmospheric variables per ensemble member
-- **Daily** — daily aggregates with min/mean/max statistics
-- **Weekly** — weekly summaries including the Extreme Forecast Index (EFI)
-- **Monthly** — month-by-month aggregates and anomalies
+- **Hourly** - subdaily atmospheric variables per ensemble member
+- **Daily** - daily aggregates with min/mean/max statistics
+- **Weekly** - weekly summaries including the Extreme Forecast Index (EFI)
+- **Monthly** - month-by-month aggregates and anomalies
 
 ```python
-from api.seasonal import SeasonalAPI
+from openmeteopy.api.seasonal import SeasonalAPI
 
 api = SeasonalAPI()
 ```
 
 > **Note:** Seasonal API files (`api/seasonal.py`) are not yet present in the repository, but the variable enums and models are defined in `params/seasonal_vars.py`. The documentation below reflects the intended interface.
 
-## `SeasonalAPI.get()` — expected parameters
+## `SeasonalAPI.get()` - expected parameters
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -53,7 +53,7 @@ api = SeasonalAPI()
 
 ## `HourlySeasonalVars` (class name in params: `HourlyVars`)
 
-Subdaily atmospheric variables per ensemble member: temperature (2m, min/max), dew point, relative humidity, apparent temperature, ET₀, vapour pressure deficit, MSL pressure, weather code, precipitation (total, rain, snow, showers), wave variables, cloud cover, sunshine duration, wind (10m/100m/200m), sea surface temperature, and solar radiation variables (shortwave, direct, diffuse, DNI, GTI, terrestrial — including instant and spread variants).
+Subdaily atmospheric variables per ensemble member: temperature (2m, min/max), dew point, relative humidity, apparent temperature, ET₀, vapour pressure deficit, MSL pressure, weather code, precipitation (total, rain, snow, showers), wave variables, cloud cover, sunshine duration, wind (10m/100m/200m), sea surface temperature, and solar radiation variables (shortwave, direct, diffuse, DNI, GTI, terrestrial - including instant and spread variants).
 
 ## `DailySeasonalVars`
 
@@ -99,8 +99,8 @@ Monthly means and anomalies for all key variables: temperature (2m, max24h, min2
 ### 6-month temperature outlook
 
 ```python
-from api.seasonal import SeasonalAPI
-from params.seasonal_vars import MonthlySeasonalVars, SeasonalModels
+from openmeteopy.api.seasonal import SeasonalAPI
+from openmeteopy.params.seasonal_vars import MonthlySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(
@@ -122,8 +122,8 @@ print(df[["temperature_2m_mean", "temperature_2m_anomaly"]].head(6))
 ### Weekly EFI for early warning
 
 ```python
-from api.seasonal import SeasonalAPI
-from params.seasonal_vars import WeeklySeasonalVars, SeasonalModels
+from openmeteopy.api.seasonal import SeasonalAPI
+from openmeteopy.params.seasonal_vars import WeeklySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(
@@ -145,8 +145,8 @@ print(df)
 ### Daily seasonal forecast with min/max
 
 ```python
-from api.seasonal import SeasonalAPI
-from params.seasonal_vars import DailySeasonalVars, SeasonalModels
+from openmeteopy.api.seasonal import SeasonalAPI
+from openmeteopy.params.seasonal_vars import DailySeasonalVars, SeasonalModels
 
 api = SeasonalAPI()
 resp = api.get(

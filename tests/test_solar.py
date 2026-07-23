@@ -1,4 +1,4 @@
-"""Tests for params.solar.PanelOrientation."""
+﻿"""Tests for params.solar.PanelOrientation."""
 
 import sys
 import os
@@ -8,8 +8,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from params.solar import PanelOrientation
-from core.exceptions import ValidationError
+from openmeteopy.params.solar import PanelOrientation
+from openmeteopy.core.exceptions import ValidationError
 
 
 class TestPanelOrientationCreation:

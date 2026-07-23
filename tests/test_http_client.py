@@ -1,4 +1,4 @@
-"""Tests for core.http_client.HTTPClient."""
+﻿"""Tests for core.http_client.HTTPClient."""
 
 import sys
 import os
@@ -10,8 +10,8 @@ import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from core.http_client import HTTPClient
-from core.exceptions import (
+from openmeteopy.core.http_client import HTTPClient
+from openmeteopy.core.exceptions import (
     APIError,
     RateLimitError,
     ServerError,
@@ -161,7 +161,7 @@ class TestHTTPClientNetworkErrors:
                 client.get("https://example.com", {})
 
     def test_connection_error_is_subclass_of_meteopy_error(self):
-        from core.exceptions import MeteoPyError
+        from openmeteopy.core.exceptions import MeteoPyError
 
         with patch(
             "requests.get",
